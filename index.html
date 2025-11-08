@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELEFANTOL - Acabe com a Frustração e Recupere Sua Confiança Total</title>
+  <meta name="description" content="Descubra o segredo natural que 47.382 homens usam para performance irresistível. Garantia de 90 dias ou seu dinheiro de volta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .bg-animated {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(234, 88, 12, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+      z-index: 0;
+      animation: bgPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes bgPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .urgency-bar {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+
+    .timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.3);
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-left: 12px;
+      font-weight: 900;
+    }
+
+    .social-proof-badge {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(15, 15, 15, 0.95);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      border-radius: 12px;
+      padding: 16px 20px;
+      max-width: 320px;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      transform: translateX(-400px);
+      transition: transform 0.5s ease;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .social-proof-badge.show {
+      transform: translateX(0);
+    }
+
+    .social-proof-badge .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .social-proof-badge .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .social-proof-badge .text {
+      font-size: 13px;
+      color: #d1d5db;
+      line-height: 1.4;
+    }
+
+    .social-proof-badge .time {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0 60px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(220, 38, 38, 0.4);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-text h1 {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff, #dc2626, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text .subheadline {
+      font-size: 22px;
+      color: #fbbf24;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #d1d5db;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: white;
+      padding: 24px 48px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      box-shadow: 0 10px 40px rgba(220, 38, 38, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-button:hover::before {
+      left: 100%;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(220, 38, 38, 0.6);
+    }
+
+    .cta-button-secondary {
+      background: transparent;
+      border: 2px solid rgba(220, 38, 38, 0.5);
+      color: #fff;
+      padding: 20px 40px;
+      margin-left: 16px;
+    }
+
+    .cta-button-secondary:hover {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: #dc2626;
+    }
+
+    .hero-image {
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 30px 60px rgba(220, 38, 38, 0.5));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .trust-badges {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .trust-badge svg {
+      width: 24px;
+      height: 24px;
+      color: #10b981;
+    }
+
+    .section-title {
+      font-size: 56px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 20px;
+      color: #9ca3af;
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .problem-section {
+      padding: 100px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(220, 38, 38, 0.05) 50%, transparent 100%);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .problem-card {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .problem-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .problem-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fbbf24;
+    }
+
+    .problem-card p {
+      font-size: 16px;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .testimonials-section {
+      padding: 120px 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(220, 38, 38, 0.3);
+      background: rgba(220, 38, 38, 0.05);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    .testimonial-info h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-info .age {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .rating {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .star {
+      color: #fbbf24;
+      font-size: 18px;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: #d1d5db;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .comparison-section {
+      padding: 100px 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .comparison-table {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      padding: 20px;
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .comparison-table td {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 15px;
+    }
+
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check-icon {
+      color: #10b981;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .x-icon {
+      color: #ef4444;
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .pricing-section {
+      padding: 120px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(220, 38, 38, 0.03) 50%, transparent 100%);
+    }
+
+    .scarcity-banner {
+      text-align: center;
+      background: rgba(234, 179, 8, 0.1);
+      border: 2px solid rgba(234, 179, 8, 0.3);
+      border-radius: 16px;
+      padding: 20px 32px;
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .scarcity-banner svg {
+      width: 32px;
+      height: 32px;
+      color: #fbbf24;
+    }
+
+    .scarcity-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .stock-bar {
+      flex: 1;
+      min-width: 200px;
+      max-width: 400px;
+    }
+
+    .stock-label {
+      font-size: 13px;
+      color: #d1d5db;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stock-progress {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stock-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #fbbf24);
+      border-radius: 12px;
+      width: 23%;
+      animation: stockPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes stockPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .price-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(20, 20, 20, 0.9));
+      border: 2px solid rgba(220, 38, 38, 0.3);
+      border-radius: 32px;
+      padding: 48px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .price-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(220, 38, 38, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-20px) scale(1.02);
+      border-color: #eab308;
+      box-shadow: 0 40px 100px rgba(220, 38, 38, 0.5);
+    }
+
+    .price-card:hover::after {
+      animation: shine 1s ease-in-out;
+    }
+
+    @keyframes shine {
+      0% { top: -50%; left: -50%; }
+      100% { top: 150%; left: 150%; }
+    }
+
+    .price-card.recommended {
+      border: 3px solid #C8A951;
+      box-shadow: 0 0 40px rgba(200, 169, 81, 0.4);
+      transform: scale(1.08);
+      animation: recommendedPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes recommendedPulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(200, 169, 81, 0.4); }
+      50% { box-shadow: 0 0 60px rgba(200, 169, 81, 0.6); }
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #C8A951, #FFD700);
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #000;
+      box-shadow: 0 10px 30px rgba(234, 179, 8, 0.5);
+      z-index: 10;
+    }
+
+    .choice-badge {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+
+    .price-header {
+      text-align: center;
+      margin-top: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-title {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .price-subtitle {
+      font-size: 16px;
+      color: #d1d5db;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price-value {
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-old {
+      font-size: 24px;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-bottom: 8px;
+    }
+
+    .price-current {
+      font-size: 64px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .price-installment {
+      font-size: 16px;
+      color: #10b981;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .price-savings {
+      font-size: 16px;
+      color: #10b981;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .price-features li:last-child {
+      border-bottom: none;
+    }
+
+    .price-features svg {
+      width: 24px;
+      height: 24px;
+      color: #10b981;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .price-features span {
+      font-size: 16px;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .btn-purchase {
+      width: 100%;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #fff;
+      padding: 20px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-purchase:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(220, 38, 38, 0.6);
+    }
+
+    .faq-section {
+      padding: 100px 0;
+    }
+
+    .faq-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .faq-question {
+      padding: 24px 32px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .faq-question:hover {
+      background: rgba(220, 38, 38, 0.05);
+    }
+
+    .faq-icon {
+      font-size: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-answer-content {
+      padding: 0 32px 24px;
+      font-size: 16px;
+      color: #d1d5db;
+      line-height: 1.8;
+    }
+
+    .guarantee-section {
+      padding: 100px 0;
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .guarantee-box {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid rgba(16, 185, 129, 0.3);
+      border-radius: 32px;
+      padding: 60px;
+      text-align: center;
+    }
+
+    .guarantee-badge {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 32px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      box-shadow: 0 20px 60px rgba(16, 185, 129, 0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .guarantee-title {
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 24px;
+      color: #10b981;
+    }
+
+    .guarantee-text {
+      font-size: 18px;
+      color: #d1d5db;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .footer {
+      padding: 80px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-disclaimer {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-disclaimer p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #9ca3af;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .fixed-cta-mobile {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      padding: 16px 20px;
+      z-index: 999;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    }
+
+    .fixed-cta-mobile button {
+      width: 100%;
+      background: #fff;
+      color: #dc2626;
+      border: none;
+      padding: 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 16px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .hero-text h1 {
+        font-size: 48px;
+      }
+
+      .problem-grid,
+      .testimonials-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.recommended {
+        transform: scale(1);
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 60px 0;
+        min-height: auto;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .hero-text .subheadline {
+        font-size: 18px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .cta-button {
+        padding: 20px 40px;
+        font-size: 18px;
+        width: 100%;
+      }
+
+      .cta-button-secondary {
+        margin-left: 0;
+        margin-top: 12px;
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+        margin-bottom: 48px;
+      }
+
+      .trust-badges {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .social-proof-badge {
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        max-width: calc(100% - 40px);
+        bottom: 80px;
+      }
+
+      .social-proof-badge.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .scarcity-banner {
+        flex-direction: column;
+        padding: 16px 20px;
+      }
+
+      .timer {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+
+      .pricing-grid {
+        gap: 48px;
+        margin-top: 40px;
+      }
+
+      .price-card {
+        padding: 40px 28px;
+      }
+
+      .price-title {
+        font-size: 28px;
+      }
+
+      .price-current {
+        font-size: 48px;
+      }
+
+      .guarantee-box {
+        padding: 40px 24px;
+      }
+
+      .guarantee-title {
+        font-size: 32px;
+      }
+
+      .fixed-cta-mobile {
+        display: block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 28px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+
+      .price-card {
+        padding: 32px 20px;
+      }
+
+      .price-title {
+        font-size: 24px;
+      }
+
+      .price-current {
+        font-size: 40px;
+      }
+
+      .stat-number {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="urgency-bar">
+    🔥 OFERTA LIMITADA: Apenas <strong>23 kits</strong> restantes no estoque hoje!
+    <span class="timer" id="countdown-timer">⏰ 19:47</span>
+  </div>
+
+  <div class="social-proof-badge" id="social-proof">
+    <div class="user-info">
+      <div class="avatar">M</div>
+      <div>
+        <div class="text"><strong>Marcelo S.</strong> de São Paulo acabou de comprar o Kit Domínio Total</div>
+        <div class="time">há 3 minutos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-animated"></div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="hero-badge">✓ Aprovado por 47.382 homens</span>
+          <h1>Cansado de Falhar no Momento Mais Importante?</h1>
+          <p class="subheadline">Descubra o Segredo Natural que Homens Comuns Estão Usando para Performance Irresistível (Sem Efeitos Colaterais ou Receita Médica)</p>
+          <p>Se você está frustrado com a falta de energia, firmeza ou confiança nos momentos íntimos, você não está sozinho. Mais de 47.000 homens já recuperaram sua autoestima e poder com ELEFANTOL.</p>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">94%</span>
+              <span class="stat-label">Aprovação</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">47.382</span>
+              <span class="stat-label">Clientes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">4.8★</span>
+              <span class="stat-label">Avaliação</span>
+            </div>
+          </div>
+
+          <div>
+            <button class="cta-button" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">
+              Quero Recuperar Minha Confiança Agora
+            </button>
+            <button class="cta-button cta-button-secondary" onclick="document.getElementById('depoimentos').scrollIntoView({behavior:'smooth'})">
+              Ver Depoimentos Reais
+            </button>
+          </div>
+
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span><strong>Garantia de 90 dias</strong> ou dinheiro de volta</span>
+            </div>
+            <div class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span><strong>Pagamento 100% seguro</strong> e discreto</span>
+            </div>
+            <div class="trust-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>
+              <span><strong>Entrega rápida</strong> em todo Brasil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="/frasco elefantol origi.png" alt="ELEFANTOL - Potência Natural">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem-section">
+    <div class="container">
+      <h2 class="section-title">O Que Você Está Perdendo Agora?</h2>
+      <p class="section-subtitle">Cada dia sem agir é um dia perdido de relacionamentos melhores, autoestima elevada e momentos inesquecíveis</p>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="problem-icon">😔</span>
+          <h3>Frustração e Vergonha</h3>
+          <p>A ansiedade de não corresponder às expectativas está destruindo sua autoconfiança e afetando seus relacionamentos.</p>
+        </div>
+        <div class="problem-card">
+          <span class="problem-icon">⏰</span>
+          <h3>Tempo Está Passando</h3>
+          <p>Com o passar dos anos, o problema só piora. Quanto mais você espera, mais difícil fica recuperar sua vitalidade natural.</p>
+        </div>
+        <div class="problem-card">
+          <span class="problem-icon">💔</span>
+          <h3>Relacionamentos em Risco</h3>
+          <p>A falta de intimidade e conexão está criando distância entre você e quem você ama. Isso precisa parar.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 60px;">
+        <p style="font-size: 22px; color: #fbbf24; font-weight: 700; margin-bottom: 32px;">Mas Existe uma Solução Comprovada por Milhares de Homens...</p>
+        <button class="cta-button" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">
+          Sim, Quero Resolver Isso Agora
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" class="testimonials-section">
+    <div class="container">
+      <h2 class="section-title">O Que Dizem Nossos Clientes</h2>
+      <p class="section-subtitle">Mais de 47.000 homens já transformaram suas vidas com ELEFANTOL</p>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">RC</div>
+            <div class="testimonial-info">
+              <h4>Roberto C.</h4>
+              <p class="age">42 anos, São Paulo</p>
+            </div>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Depois de 3 semanas usando ELEFANTOL, sinto que voltei aos meus 30 anos. A energia voltou, a confiança voltou, e minha esposa notou a diferença. Vale cada centavo!"</p>
+          <span class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Compra Verificada
+          </span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">MS</div>
+            <div class="testimonial-info">
+              <h4>Marcos S.</h4>
+              <p class="age">38 anos, Rio de Janeiro</p>
+            </div>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Estava cético no início, mas os resultados me surpreenderam. Mais disposição no dia a dia, melhor desempenho na academia e nos momentos íntimos. Recomendo!"</p>
+          <span class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Compra Verificada
+          </span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">FA</div>
+            <div class="testimonial-info">
+              <h4>Fernando A.</h4>
+              <p class="age">51 anos, Belo Horizonte</p>
+            </div>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Com 51 anos, achei que era tarde demais. Mas ELEFANTOL provou que eu estava errado. Voltei a me sentir jovem e vigoroso. Minha vida mudou completamente!"</p>
+          <span class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Compra Verificada
+          </span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">LP</div>
+            <div class="testimonial-info">
+              <h4>Lucas P.</h4>
+              <p class="age">35 anos, Curitiba</p>
+            </div>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Produto de qualidade, entrega rápida e embalagem discreta. Sinto mais energia para trabalhar e para a vida pessoal. Já estou no meu segundo ciclo!"</p>
+          <span class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Compra Verificada
+          </span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">GN</div>
+            <div class="testimonial-info">
+              <h4>Gustavo N.</h4>
+              <p class="age">45 anos, Porto Alegre</p>
+            </div>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Testei vários produtos antes, mas ELEFANTOL foi o único que realmente funcionou. Natural, sem efeitos colaterais e resultados visíveis em poucas semanas."</p>
+          <span class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Compra Verificada
+          </span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <div class="testimonial-avatar">TM</div>
+            <div class="testimonial-info">
+              <h4>Thiago M.</h4>
+              <p class="age">29 anos, Brasília</p>
+            </div>
+          </div>
+          <div class="rating">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Mesmo sendo jovem, sentia falta de energia e disposição. ELEFANTOL mudou isso. Agora me sinto preparado para qualquer desafio. Excelente investimento!"</p>
+          <span class="verified-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Compra Verificada
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison-section">
+    <div class="container">
+      <h2 class="section-title">Por Que ELEFANTOL É Diferente?</h2>
+      <p class="section-subtitle">Compare e veja por que mais de 47.000 homens escolheram ELEFANTOL</p>
+
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Características</th>
+              <th style="text-align: center;">ELEFANTOL</th>
+              <th style="text-align: center;">Concorrentes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Fórmula 100% Natural</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="x-icon">✗</span></td>
+            </tr>
+            <tr>
+              <td>Sem Receita Médica</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="x-icon">✗</span></td>
+            </tr>
+            <tr>
+              <td>Sem Efeitos Colaterais Graves</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="x-icon">✗</span></td>
+            </tr>
+            <tr>
+              <td>Entrega Discreta</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+            </tr>
+            <tr>
+              <td>Garantia de 90 Dias</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="x-icon">✗</span></td>
+            </tr>
+            <tr>
+              <td>Resultados Progressivos Duradouros</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="x-icon">✗</span></td>
+            </tr>
+            <tr>
+              <td>Aprovado por +47.000 Clientes</td>
+              <td style="text-align: center;"><span class="check-icon">✓</span></td>
+              <td style="text-align: center;"><span class="x-icon">✗</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="planos" class="pricing-section">
+    <div class="container">
+      <h2 class="section-title">Escolha Seu Plano de Transformação</h2>
+      <p class="section-subtitle">Quanto mais você investe em si mesmo, mais você economiza</p>
+
+      <div class="scarcity-banner">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        <div>
+          <p class="scarcity-text">⚡ ESTOQUE LIMITADO: Restam apenas 23 kits do Plano Domínio Total hoje</p>
+          <div class="stock-bar">
+            <div class="stock-label">
+              <span>Estoque Disponível</span>
+              <span><strong>23%</strong> restante</span>
+            </div>
+            <div class="stock-progress">
+              <div class="stock-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card" id="kit-explorador">
+          <div class="price-header">
+            <h3 class="price-title">Despertar</h3>
+            <p class="price-subtitle">1 Pote • 30 Dias</p>
+          </div>
+
+          <div class="price-value">
+            <div class="price-old">De R$ 197</div>
+            <div class="price-current">R$ 147</div>
+            <div class="price-installment">ou 3x de R$ 49,00</div>
+            <div class="price-savings">Economize R$ 50</div>
+          </div>
+
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>60 cápsulas (suprimento de 30 dias)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Fórmula 100% natural</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Entrega discreta em todo Brasil</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Garantia de 90 dias</strong></span>
+            </li>
+          </ul>
+
+          <button class="btn-purchase" onclick="goToCheckout('ELEF-1')">Garantir Agora</button>
+        </div>
+
+        <div class="price-card recommended" id="kit-guardiao">
+          <div class="price-badge">🎯 MAIS ESCOLHIDO • 73% DOS CLIENTES</div>
+          <div class="price-header">
+            <h3 class="price-title">Domínio Total</h3>
+            <p class="price-subtitle">3 Potes • 90 Dias</p>
+          </div>
+
+          <div class="price-value">
+            <div class="price-old">De R$ 591</div>
+            <div class="price-current">R$ 347</div>
+            <div class="price-installment">ou 6x de R$ 57,83</div>
+            <div class="price-savings">Economize R$ 244 (41% OFF)</div>
+          </div>
+
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>180 cápsulas (suprimento de 90 dias)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Fórmula 100% natural potencializada</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>FRETE GRÁTIS</strong> para todo Brasil</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>E-book Exclusivo:</strong> Guia de Performance Masculina</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Garantia estendida de 90 dias</strong></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Suporte prioritário via WhatsApp</span>
+            </li>
+          </ul>
+
+          <button class="btn-purchase" onclick="goToCheckout('ELEF-3')">Quero Este Plano 🔥</button>
+        </div>
+
+        <div class="price-card" id="kit-tita">
+          <div class="price-badge choice-badge">💎 MELHOR CUSTO-BENEFÍCIO</div>
+          <div class="price-header">
+            <h3 class="price-title">Legado Eterno</h3>
+            <p class="price-subtitle">5 Potes • 150 Dias</p>
+          </div>
+
+          <div class="price-value">
+            <div class="price-old">De R$ 985</div>
+            <div class="price-current">R$ 497</div>
+            <div class="price-installment">ou 10x de R$ 49,70</div>
+            <div class="price-savings">Economize R$ 488 (50% OFF)</div>
+          </div>
+
+          <ul class="price-features">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>300 cápsulas (suprimento de 150 dias)</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Fórmula 100% natural máxima potência</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>FRETE GRÁTIS EXPRESSO</strong> prioritário</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>2 E-books Exclusivos</strong> de bem-estar masculino</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Consultoria VIP</strong> com especialista via WhatsApp</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Garantia estendida de 90 dias</strong></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Acesso ao Grupo VIP de Membros</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Desconto de 30%</strong> em reabastecimento</span>
+            </li>
+          </ul>
+
+          <button class="btn-purchase" onclick="goToCheckout('ELEF-5')">Investir no Melhor Agora</button>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 60px; padding: 32px; background: rgba(255, 255, 255, 0.03); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.08);">
+        <p style="font-size: 18px; color: #d1d5db; margin-bottom: 16px;">
+          <strong>💬 Ainda tem dúvidas sobre qual plano escolher?</strong>
+        </p>
+        <p style="font-size: 16px; color: #9ca3af; margin-bottom: 24px;">
+          Nossa equipe está pronta para te ajudar via WhatsApp
+        </p>
+        <a href="https://wa.me/5538991249868?text=Ol%C3%A1,%20preciso%20de%20ajuda%20para%20escolher%20meu%20plano%20ELEFANTOL" target="_blank" style="display: inline-flex; align-items: center; gap: 12px; background: #25D366; color: white; padding: 16px 32px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: all 0.3s ease;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Falar com Especialista
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container">
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <p class="section-subtitle">Todas as respostas que você precisa antes de tomar sua decisão</p>
+
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>O ELEFANTOL realmente funciona?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Sim! ELEFANTOL é um suplemento natural com fórmula desenvolvida com ativos que podem ajudar na disposição, energia e bem-estar masculino. Mais de 47.000 homens já relataram resultados positivos. No entanto, os resultados podem variar de pessoa para pessoa, e o produto não substitui orientação médica.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Quanto tempo leva para ver resultados?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              A maioria dos usuários relata sentir mais energia e disposição nas primeiras 2-3 semanas de uso consistente. Resultados mais significativos geralmente aparecem após 60-90 dias de uso contínuo. Para melhores resultados, recomendamos o plano de 90 dias ou mais.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>O ELEFANTOL tem efeitos colaterais?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              ELEFANTOL é um suplemento formulado com ingredientes naturais. A maioria dos usuários não relata efeitos colaterais graves. No entanto, se você tem condições de saúde pré-existentes ou toma medicamentos, consulte um médico antes de usar qualquer suplemento.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Como faço para tomar ELEFANTOL?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Recomendamos tomar 2 cápsulas por dia, preferencialmente pela manhã com água. Para melhores resultados, mantenha uma rotina consistente e combine com alimentação equilibrada e atividade física regular.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>A entrega é discreta?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Sim! Entendemos a importância da privacidade. Seu pedido será enviado em embalagem neutra, sem qualquer identificação do produto. O nome na fatura também será discreto. Sua compra é 100% confidencial.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Como funciona a garantia de 90 dias?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              É simples: você tem 90 dias para testar ELEFANTOL. Se por qualquer motivo você não estiver satisfeito com os resultados, basta entrar em contato conosco e devolveremos 100% do seu dinheiro, sem perguntas. Você não corre nenhum risco!
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Qual plano devo escolher?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Para resultados consistentes e duradouros, recomendamos o plano de 90 dias (Domínio Total) ou 150 dias (Legado Eterno). A maioria dos nossos clientes (73%) escolhe o plano de 90 dias, que oferece o melhor equilíbrio entre resultados, economia e benefícios extras.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Preciso de receita médica?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Não! ELEFANTOL é um suplemento alimentar natural, não um medicamento. Você não precisa de receita médica para adquirir. No entanto, sempre recomendamos consultar um profissional de saúde antes de iniciar qualquer suplementação.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>O pagamento é seguro?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Absolutamente! Utilizamos as melhores tecnologias de criptografia e segurança no mercado. Aceitamos cartão de crédito, PIX e boleto bancário. Seus dados estão 100% protegidos conosco.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Quanto tempo leva para receber meu pedido?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Processamos e enviamos todos os pedidos em até 2 dias úteis. O prazo de entrega varia de acordo com sua região: 5-10 dias úteis para Sul/Sudeste, e 8-15 dias úteis para outras regiões. Você receberá um código de rastreamento assim que seu pedido for despachado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guarantee-section">
+    <div class="container">
+      <div class="guarantee-box">
+        <div class="guarantee-badge">🛡️</div>
+        <h2 class="guarantee-title">Garantia Incondicional de 90 Dias</h2>
+        <p class="guarantee-text">
+          Estamos tão confiantes nos resultados do ELEFANTOL que oferecemos uma garantia completa de 90 dias. Se você não ficar 100% satisfeito com os resultados, devolvemos todo seu dinheiro, sem perguntas e sem complicações.
+        </p>
+        <p class="guarantee-text">
+          <strong>Você não corre NENHUM risco!</strong> O único risco é continuar adiando sua transformação e perder mais tempo vivendo com frustração e baixa autoestima.
+        </p>
+        <button class="cta-button" onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">
+          Experimentar Sem Riscos Agora
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <p><strong>⚠️ AVISO IMPORTANTE:</strong> ELEFANTOL é um suplemento alimentar natural. Este produto não é medicamento e não deve substituir orientação médica ou nutricional. Não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença. Os resultados podem variar de pessoa para pessoa conforme características individuais, metabolismo, idade e estilo de vida. Consulte um profissional de saúde antes de iniciar o uso, especialmente se você possui condições de saúde pré-existentes ou faz uso de medicamentos contínuos. Mantenha fora do alcance de crianças. Não recomendado para menores de 18 anos, gestantes ou lactantes.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 ELEFANTOL. Todos os direitos reservados. | CNPJ: 00.000.000/0001-00</p>
+        <p style="margin-top: 12px; font-size: 13px;">
+          <a href="#" style="color: #9ca3af; text-decoration: none; margin: 0 12px;">Termos de Uso</a> |
+          <a href="#" style="color: #9ca3af; text-decoration: none; margin: 0 12px;">Política de Privacidade</a> |
+          <a href="#" style="color: #9ca3af; text-decoration: none; margin: 0 12px;">Política de Reembolso</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fixed-cta-mobile">
+    <button onclick="document.getElementById('planos').scrollIntoView({behavior:'smooth'})">
+      🔥 Garantir Meu ELEFANTOL Agora
+    </button>
+  </div>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function goToCheckout(offer) {
+      window.dataLayer.push({
+        'event': 'purchase_intent',
+        'offer': offer,
+        'source': 'main_page'
+      });
+
+      window.location.href = `/checkout.html?offer=${offer}`;
+    }
+
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      const isActive = faqItem.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    }
+
+    let timerMinutes = 19;
+    let timerSeconds = 47;
+
+    function updateTimer() {
+      timerSeconds--;
+      if (timerSeconds < 0) {
+        timerSeconds = 59;
+        timerMinutes--;
+        if (timerMinutes < 0) {
+          timerMinutes = 19;
+          timerSeconds = 59;
+        }
+      }
+
+      const display = `⏰ ${timerMinutes.toString().padStart(2, '0')}:${timerSeconds.toString().padStart(2, '0')}`;
+      document.getElementById('countdown-timer').textContent = display;
+    }
+
+    setInterval(updateTimer, 1000);
+
+    const socialProofMessages = [
+      { name: 'M', fullName: 'Marcelo S.', city: 'São Paulo', kit: 'Domínio Total' },
+      { name: 'R', fullName: 'Roberto C.', city: 'Rio de Janeiro', kit: 'Legado Eterno' },
+      { name: 'F', fullName: 'Fernando A.', city: 'Belo Horizonte', kit: 'Domínio Total' },
+      { name: 'L', fullName: 'Lucas P.', city: 'Curitiba', kit: 'Despertar' },
+      { name: 'G', fullName: 'Gustavo N.', city: 'Porto Alegre', kit: 'Legado Eterno' },
+      { name: 'T', fullName: 'Thiago M.', city: 'Brasília', kit: 'Domínio Total' }
+    ];
+
+    let currentMessageIndex = 0;
+
+    function showSocialProof() {
+      const badge = document.getElementById('social-proof');
+      const message = socialProofMessages[currentMessageIndex];
+
+      badge.querySelector('.avatar').textContent = message.name;
+      badge.querySelector('.text').innerHTML = `<strong>${message.fullName}</strong> de ${message.city} acabou de comprar o Kit ${message.kit}`;
+      badge.querySelector('.time').textContent = `há ${Math.floor(Math.random() * 5) + 1} minutos`;
+
+      badge.classList.add('show');
+
+      setTimeout(() => {
+        badge.classList.remove('show');
+        currentMessageIndex = (currentMessageIndex + 1) % socialProofMessages.length;
+      }, 5000);
+    }
+
+    setTimeout(showSocialProof, 3000);
+    setInterval(showSocialProof, 15000);
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const heroHeight = document.querySelector('.hero').offsetHeight;
+
+      if (scrolled > heroHeight) {
+        window.dataLayer.push({
+          'event': 'scroll_past_hero',
+          'scroll_depth': 'below_fold'
+        });
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      window.dataLayer.push({
+        'event': 'page_view',
+        'page_type': 'sales_page',
+        'page_variant': 'optimized_cro'
+      });
+    });
+  </script>
+
+</body>
+</html>

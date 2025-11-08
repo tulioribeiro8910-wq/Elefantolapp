@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - ELEFANTOL</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://api.cyberhubpagamentos.com/v1/js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0B0B0F 0%, #1B0000 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .heading-font {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #D72638, #FF6A00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .card-glow {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .card-glow:hover {
+      border-color: rgba(215, 38, 56, 0.3);
+      box-shadow: 0 8px 32px rgba(215, 38, 56, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D72638, #FF6A00);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(215, 38, 56, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .timer-bar {
+      background: linear-gradient(90deg, #D72638, #FF6A00);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .modal-overlay {
+      backdrop-filter: blur(8px);
+    }
+
+    input, select {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #D72638;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .accordion-button {
+      transition: all 0.3s ease;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .accordion-content.open {
+      max-height: 500px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .bottle-glow {
+      filter: drop-shadow(0 0 30px rgba(215, 38, 56, 0.3));
+    }
+
+    .badge-popular {
+      background: linear-gradient(135deg, #C8A951, #FFD700);
+      color: #000;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(200, 169, 81, 0.4);
+    }
+
+    .badge-best {
+      background: linear-gradient(135deg, #D72638, #FF6A00);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(215, 38, 56, 0.4);
+    }
+
+    .order-bump-toggle {
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .order-bump-toggle.active {
+      background: linear-gradient(135deg, #D72638, #FF6A00);
+      border-color: #D72638;
+    }
+
+    .sticky-cta-mobile {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 11, 15, 0.98);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px;
+      z-index: 40;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sticky-cta-mobile.show {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Compacto -->
+  <header class="border-b border-white/10 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <a href="/" class="text-sm text-gray-400 hover:text-white transition">← Voltar à página anterior</a>
+          <div class="heading-font text-2xl md:text-3xl gradient-text mt-1">ELEFANTOL</div>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="hidden md:flex items-center gap-2 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-r from-red-600 to-orange-600 flex items-center justify-center text-xs font-bold">1</span>
+            <span class="text-white font-semibold">Escolha</span>
+          </div>
+          <span class="text-gray-600">•</span>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs">2</span>
+            <span class="text-gray-400">Dados</span>
+          </div>
+          <span class="text-gray-600">•</span>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs">3</span>
+            <span class="text-gray-400">Pagamento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Timer Sticky -->
+  <div class="bg-gradient-to-r from-red-600 to-orange-600 text-white py-3 px-4 text-center sticky top-[73px] md:top-[89px] z-40">
+    <div class="flex items-center justify-center gap-2 text-sm md:text-base">
+      <span>⏱️</span>
+      <span class="font-semibold">Oferta por tempo limitado. O preço atual expira em:</span>
+      <span id="global-timer" class="font-bold text-lg">15:00</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="py-8 md:py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="text-center md:text-left order-2 md:order-1">
+          <div id="profile-badge" class="inline-block bg-gradient-to-r from-yellow-600 to-yellow-500 text-black px-4 py-2 rounded-full text-sm font-bold mb-4" style="display: none;">
+            <span id="profile-name"></span>
+          </div>
+          <h1 class="heading-font text-4xl md:text-6xl mb-6 leading-tight">
+            LIBERE SUA<br>
+            <span class="gradient-text">FORÇA NATURAL</span>
+          </h1>
+          <p class="text-gray-200 text-xl mb-6 leading-relaxed font-medium">
+            Suplemento em gotas pensado para homens que buscam energia, confiança e constância.
+          </p>
+          <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+            Fórmula com ativos naturais que pode contribuir para disposição e bem-estar. Resultados dependem de rotina e hábitos.
+          </p>
+          <button onclick="scrollToOffers()" class="btn-primary text-white px-10 py-5 rounded-full font-bold text-xl inline-flex items-center gap-3 shadow-2xl">
+            Quero Liberar Meu Poder
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="order-1 md:order-2">
+          <img src="/frasco elefantol origi.png" alt="Elefantol" class="bottle-glow w-full max-w-xs mx-auto" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ofertas -->
+  <section id="offers-section" class="py-12 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="heading-font text-4xl md:text-5xl text-center mb-3 gradient-text">ESCOLHA SEU PLANO</h2>
+      <p class="text-center text-gray-300 mb-10 text-lg">Selecione a quantidade ideal para seus resultados</p>
+
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+
+        <!-- Oferta 1: Despertar -->
+        <div class="card-glow rounded-2xl p-8 relative hover:scale-[1.02] transition-all" data-offer="ELEF-1">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-5 py-2 bg-gray-700 text-white text-xs font-bold rounded-full whitespace-nowrap shadow-lg">
+            INICIAL
+          </div>
+
+          <div class="text-center mb-6">
+            <div class="text-4xl mb-2">🐘</div>
+            <h3 class="heading-font text-2xl mb-2 text-white">DESPERTAR</h3>
+            <p class="text-gray-400 text-sm">1 Frasco • 30ml (Gotas)</p>
+          </div>
+
+          <div class="text-center mb-6">
+            <div class="text-gray-500 line-through text-sm">De R$ 197</div>
+            <div class="text-5xl font-bold gradient-text">R$ 110,90</div>
+            <div class="text-green-400 text-sm font-semibold mt-1">Economize R$ 86,10</div>
+            <div class="text-xs text-gray-400 mt-2">≈ R$ 3,70/dia</div>
+          </div>
+
+          <ul class="space-y-3 mb-6 text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>1 frasco 30 ml (gotas)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>Frete grátis para todo Brasil</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>Garantia de 90 dias</span>
+            </li>
+          </ul>
+
+          <button onclick="openCheckoutModal('ELEF-1', 'DESPERTAR', 110.90)" class="btn-primary w-full py-4 rounded-xl font-bold text-white text-lg shadow-lg">
+            Começar Agora
+          </button>
+        </div>
+
+        <!-- Oferta 2: Poder Máximo (MAIS VENDIDO) -->
+        <div class="card-glow rounded-2xl p-8 relative hover:scale-[1.02] transition-all ring-2 ring-yellow-500" data-offer="ELEF-3">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-5 py-2 badge-popular text-xs rounded-full whitespace-nowrap">
+            ⭐ MAIS VENDIDO
+          </div>
+
+          <div class="text-center mb-6">
+            <div class="text-4xl mb-2">🐘</div>
+            <h3 class="heading-font text-2xl mb-2 text-white">PODER MÁXIMO</h3>
+            <p class="text-gray-400 text-sm">3 Frascos • 90ml (Gotas)</p>
+          </div>
+
+          <div class="text-center mb-6">
+            <div class="text-gray-500 line-through text-sm">De R$ 474</div>
+            <div class="text-5xl font-bold gradient-text">R$ 157,90</div>
+            <div class="text-green-400 text-sm font-semibold mt-1">Economize R$ 316,10</div>
+            <div class="text-xs text-gray-400 mt-2">≈ R$ 1,75/dia</div>
+          </div>
+
+          <ul class="space-y-3 mb-6 text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>3 frascos 90 ml (gotas)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>Frete grátis • Garantia 90 dias</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>E-book exclusivo de performance</span>
+            </li>
+          </ul>
+
+          <button onclick="openCheckoutModal('ELEF-3', 'PODER-MAXIMO', 157.90)" class="btn-primary w-full py-4 rounded-xl font-bold text-white text-lg shadow-lg">
+            Liberar Poder Máximo
+          </button>
+        </div>
+
+        <!-- Oferta 3: Força do Titã -->
+        <div class="card-glow rounded-2xl p-8 relative hover:scale-[1.02] transition-all" data-offer="ELEF-5">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-5 py-2 badge-best text-xs rounded-full whitespace-nowrap">
+            💎 MELHOR CUSTO
+          </div>
+
+          <div class="text-center mb-6">
+            <div class="text-4xl mb-2">🐘</div>
+            <h3 class="heading-font text-2xl mb-2 text-white">FORÇA DO TITÃ</h3>
+            <p class="text-gray-400 text-sm">5 Frascos • 150ml (Gotas)</p>
+          </div>
+
+          <div class="text-center mb-6">
+            <div class="text-gray-500 line-through text-sm">De R$ 749</div>
+            <div class="text-5xl font-bold gradient-text">R$ 227,90</div>
+            <div class="text-green-400 text-sm font-semibold mt-1">Economize R$ 521,10</div>
+            <div class="text-xs text-gray-400 mt-2">≈ R$ 1,52/dia</div>
+          </div>
+
+          <ul class="space-y-3 mb-6 text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>5 frascos 150 ml (gotas)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>Frete grátis • Garantia 90 dias</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-green-400 mt-0.5">✓</span>
+              <span>2 E-books exclusivos + Suporte VIP prioritário</span>
+            </li>
+          </ul>
+
+          <button onclick="openCheckoutModal('ELEF-5', 'FORCA-TITA', 227.90)" class="btn-primary w-full py-4 rounded-xl font-bold text-white text-lg shadow-lg">
+            Desbloquear Força Titã
+          </button>
+        </div>
+      </div>
+
+      <!-- Checklist Segurança -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400">
+        <div class="flex items-center gap-2">
+          <span class="text-green-400">🔒</span>
+          <span>Pagamento seguro</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-green-400">📦</span>
+          <span>Envio discreto</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-green-400">✓</span>
+          <span>90 dias de garantia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Checkout -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/80 modal-overlay z-50 hidden overflow-y-auto">
+    <div class="min-h-screen px-4 py-8">
+      <div class="max-w-2xl mx-auto bg-gradient-to-br from-gray-900 to-black rounded-2xl p-6 md:p-8 border border-white/10">
+
+        <!-- Header do Modal -->
+        <div class="flex items-start justify-between mb-6">
+          <div class="flex-1">
+            <h3 class="heading-font text-2xl md:text-3xl gradient-text mb-2" id="modal-title">PODER MÁXIMO</h3>
+            <p class="text-gray-400 text-sm" id="modal-subtitle">3 Frascos • 90ml</p>
+          </div>
+          <button onclick="closeCheckoutModal()" class="text-gray-400 hover:text-white text-2xl leading-none">×</button>
+        </div>
+
+        <!-- Resumo do Pedido -->
+        <div class="card-glow rounded-xl p-4 mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-gray-400">Subtotal</span>
+            <span class="font-bold" id="modal-subtotal">R$ 297</span>
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-gray-400">Frete</span>
+            <span class="text-green-400 font-semibold">GRÁTIS</span>
+          </div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-gray-400">Economia</span>
+            <span class="text-green-400 font-semibold" id="modal-savings">R$ 294</span>
+          </div>
+          <div class="border-t border-white/10 pt-3 mt-3">
+            <div class="flex items-center justify-between">
+              <span class="text-lg font-bold">Total</span>
+              <span class="text-2xl font-bold gradient-text" id="modal-total">R$ 297</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Bumps -->
+        <div id="order-bumps" class="space-y-4 mb-6">
+          <!-- Bumps serão injetados dinamicamente -->
+        </div>
+
+        <!-- Formulário -->
+        <form id="checkout-form" class="space-y-4 mb-6">
+          <h4 class="font-bold text-lg mb-4">Seus Dados</h4>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">Nome completo</label>
+            <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg" placeholder="João Silva">
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">E-mail</label>
+              <input type="email" name="email" required class="w-full px-4 py-3 rounded-lg" placeholder="joao@email.com">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">CPF</label>
+              <input type="text" name="cpf" required class="w-full px-4 py-3 rounded-lg" placeholder="000.000.000-00" maxlength="14">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">WhatsApp</label>
+            <input type="tel" name="whatsapp" required class="w-full px-4 py-3 rounded-lg" placeholder="(11) 99999-9999" maxlength="15">
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">CEP</label>
+              <input type="text" name="cep" required class="w-full px-4 py-3 rounded-lg" placeholder="00000-000" maxlength="9">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Estado</label>
+              <select name="state" required class="w-full px-4 py-3 rounded-lg">
+                <option value="">Selecione</option>
+                <option value="SP">São Paulo</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="BA">Bahia</option>
+                <option value="PR">Paraná</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="SC">Santa Catarina</option>
+                <option value="GO">Goiás</option>
+                <option value="DF">Distrito Federal</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="PE">Pernambuco</option>
+                <option value="CE">Ceará</option>
+                <option value="PA">Pará</option>
+                <option value="MT">Mato Grosso</option>
+                <option value="MS">Mato Grosso do Sul</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">Endereço</label>
+            <input type="text" name="address" required class="w-full px-4 py-3 rounded-lg" placeholder="Rua, Avenida...">
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold mb-2">Número</label>
+              <input type="text" name="number" required class="w-full px-4 py-3 rounded-lg" placeholder="123">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Complemento</label>
+              <input type="text" name="complement" class="w-full px-4 py-3 rounded-lg" placeholder="Apto 45">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">Bairro</label>
+              <input type="text" name="neighborhood" required class="w-full px-4 py-3 rounded-lg" placeholder="Centro">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">Cidade</label>
+            <input type="text" name="city" required class="w-full px-4 py-3 rounded-lg" placeholder="São Paulo">
+          </div>
+        </form>
+
+        <!-- Tabs de Pagamento -->
+        <div class="mb-6">
+          <div class="flex gap-2 mb-4">
+            <button id="tab-pix" onclick="switchPaymentTab('pix')" class="flex-1 py-3 px-4 rounded-lg font-bold bg-gradient-to-r from-red-600 to-orange-600 text-white">
+              PIX (Aprovação Imediata)
+            </button>
+            <button id="tab-card" onclick="switchPaymentTab('card')" class="flex-1 py-3 px-4 rounded-lg font-bold bg-white/5 text-gray-400">
+              💳 Cartão (12x sem juros)
+            </button>
+          </div>
+
+          <!-- Conteúdo PIX -->
+          <div id="pix-content" class="card-glow rounded-xl p-6">
+            <div id="pix-initial" class="text-center">
+              <p class="text-gray-400 mb-4">Clique no botão abaixo para gerar seu código PIX</p>
+              <button onclick="generatePix()" class="btn-primary w-full py-4 rounded-lg font-bold text-lg">
+                Gerar QR Code PIX
+              </button>
+            </div>
+
+            <div id="pix-generated" class="hidden">
+              <div class="text-center mb-4">
+                <div class="bg-white p-4 rounded-lg inline-block mb-4">
+                  <img id="pix-qr-code" src="" alt="QR Code" class="w-48 h-48 mx-auto">
+                </div>
+                <p class="text-sm text-gray-400 mb-2">Escaneie o QR Code acima com seu aplicativo de banco</p>
+                <p class="text-xs text-gray-500 mb-4">ou copie o código PIX abaixo:</p>
+                <div class="bg-white/5 p-3 rounded-lg flex items-center gap-2">
+                  <input type="text" id="pix-payload" readonly class="flex-1 bg-transparent text-xs text-gray-300 border-0 p-0" value="00020126...">
+                  <button onclick="copyPixCode()" class="btn-primary px-4 py-2 rounded-lg text-sm font-bold">
+                    Copiar
+                  </button>
+                </div>
+              </div>
+              <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4 text-center">
+                <p class="text-yellow-400 text-sm font-semibold mb-1">⏱️ Tempo restante para pagamento:</p>
+                <p class="text-2xl font-bold text-yellow-300" id="pix-timer">15:00</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo Cartão -->
+          <div id="card-content" class="hidden card-glow rounded-xl p-6">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Número do Cartão</label>
+                <input type="text" name="card-number" id="card-number" maxlength="19" placeholder="0000 0000 0000 0000" class="w-full px-4 py-3 rounded-lg" required>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2">Nome no Cartão</label>
+                <input type="text" name="card-holder" placeholder="Nome como está no cartão" class="w-full px-4 py-3 rounded-lg" required>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Validade</label>
+                  <input type="text" name="card-expiry" id="card-expiry" maxlength="5" placeholder="MM/AA" class="w-full px-4 py-3 rounded-lg" required>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">CVV</label>
+                  <input type="text" name="card-cvv" maxlength="4" placeholder="000" class="w-full px-4 py-3 rounded-lg" required>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2">Parcelas</label>
+                <select name="installments" id="installments" class="w-full px-4 py-3 rounded-lg" required>
+                  <option value="1">1x sem juros</option>
+                  <option value="2">2x sem juros</option>
+                  <option value="3">3x sem juros</option>
+                  <option value="4">4x sem juros</option>
+                  <option value="5">5x sem juros</option>
+                  <option value="6">6x sem juros</option>
+                  <option value="7">7x sem juros</option>
+                  <option value="8">8x sem juros</option>
+                  <option value="9">9x sem juros</option>
+                  <option value="10">10x sem juros</option>
+                  <option value="11">11x sem juros</option>
+                  <option value="12">12x sem juros</option>
+                </select>
+              </div>
+
+              <div class="flex items-center justify-center gap-3 pt-4">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='25' viewBox='0 0 40 25'%3E%3Crect fill='%231434CB' width='40' height='25' rx='3'/%3E%3Cpath fill='%23FFF' d='M15 10h10M15 15h5'/%3E%3C/svg%3E" alt="Visa" class="h-8">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='25' viewBox='0 0 40 25'%3E%3Crect fill='%23EB001B' width='40' height='25' rx='3'/%3E%3Ccircle fill='%23FF5F00' cx='20' cy='12.5' r='8'/%3E%3C/svg%3E" alt="Mastercard" class="h-8">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='25' viewBox='0 0 40 25'%3E%3Crect fill='%23016FD0' width='40' height='25' rx='3'/%3E%3Cpath fill='%23FFF' d='M15 12h10'/%3E%3C/svg%3E" alt="Elo" class="h-8">
+              </div>
+
+              <button type="button" onclick="processCreditCardPayment()" class="btn-primary w-full py-4 rounded-lg font-bold text-lg mt-4">
+                Finalizar Pagamento com Cartão
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Ajuda -->
+        <div class="bg-green-500/10 border border-green-500/30 rounded-lg p-4 mb-6">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">💬</span>
+            <div class="flex-1">
+              <p class="font-semibold text-white">Precisa de ajuda?</p>
+              <p class="text-sm text-gray-400">Fale com um especialista agora</p>
+            </div>
+            <a href="https://wa.me/5538991249868?text=Quero%20saber%20mais%20sobre%20o%20Poder%20do%20Elefante%20%F0%9F%90%98!" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-green-600 transition">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Selos de Confiança -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-6 text-xs text-gray-400">
+          <span>🔒 SSL Seguro</span>
+          <span>💳 Pix/Cartão</span>
+          <span>✓ Garantia 90 dias</span>
+          <span>📦 Envio discreto</span>
+        </div>
+
+        <!-- Disclaimer -->
+        <p class="text-xs text-gray-500 text-center">
+          Suplemento alimentar em gotas. Não é medicamento. Resultados variam conforme organismo. Consulte um profissional de saúde.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="py-12 md:py-20 bg-black/30">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="heading-font text-3xl md:text-5xl text-center mb-12">DÚVIDAS FREQUENTES</h2>
+
+      <div class="space-y-4">
+        <div class="card-glow rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(0)" class="accordion-button w-full text-left p-6 flex items-center justify-between hover:bg-white/5 transition">
+            <span class="font-bold">Como usar o Elefantol em gotas?</span>
+            <span class="text-2xl">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="p-6 pt-0 text-gray-400">
+              Agite antes de usar. Consumo diário de 15 a 20 gotas, em horário fixo. Manter constância por pelo menos 8–12 semanas para melhores resultados.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glow rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(1)" class="accordion-button w-full text-left p-6 flex items-center justify-between hover:bg-white/5 transition">
+            <span class="font-bold">Quanto tempo demora para chegar?</span>
+            <span class="text-2xl">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="p-6 pt-0 text-gray-400">
+              O prazo de entrega varia entre 5 a 15 dias úteis dependendo da sua região. Frete grátis para todo Brasil.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glow rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(2)" class="accordion-button w-full text-left p-6 flex items-center justify-between hover:bg-white/5 transition">
+            <span class="font-bold">Como funciona a garantia de 90 dias?</span>
+            <span class="text-2xl">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="p-6 pt-0 text-gray-400">
+              Se você não ficar satisfeito com os resultados, basta entrar em contato em até 90 dias após a compra que devolvemos 100% do seu dinheiro.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glow rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(3)" class="accordion-button w-full text-left p-6 flex items-center justify-between hover:bg-white/5 transition">
+            <span class="font-bold">Quais formas de pagamento aceitam?</span>
+            <span class="text-2xl">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="p-6 pt-0 text-gray-400">
+              Aceitamos pagamento via PIX (aprovação imediata) e cartão de crédito em até 12x sem juros.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glow rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(4)" class="accordion-button w-full text-left p-6 flex items-center justify-between hover:bg-white/5 transition">
+            <span class="font-bold">Tem contraindicações?</span>
+            <span class="text-2xl">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="p-6 pt-0 text-gray-400">
+              Elefantol é um suplemento natural, mas recomendamos consultar um profissional de saúde antes de usar, especialmente se você tem alguma condição médica pré-existente ou usa medicamentos.
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glow rounded-xl overflow-hidden">
+          <button onclick="toggleAccordion(5)" class="accordion-button w-full text-left p-6 flex items-center justify-between hover:bg-white/5 transition">
+            <span class="font-bold">O produto é discreto?</span>
+            <span class="text-2xl">+</span>
+          </button>
+          <div class="accordion-content">
+            <div class="p-6 pt-0 text-gray-400">
+              Sim! O envio é 100% discreto. A embalagem não possui identificação do produto e o nome na fatura é genérico.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prova Social -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="heading-font text-3xl md:text-5xl text-center mb-12">O QUE DIZEM NOSSOS CLIENTES</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-glow rounded-xl p-6">
+          <div class="flex gap-1 mb-4">
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+          </div>
+          <p class="text-gray-300 mb-4">"Notei diferença na disposição já na primeira semana. Estou mais confiante e com energia de sobra!"</p>
+          <p class="text-sm text-gray-500">— Carlos, 42 anos</p>
+        </div>
+
+        <div class="card-glow rounded-xl p-6">
+          <div class="flex gap-1 mb-4">
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+          </div>
+          <p class="text-gray-300 mb-4">"A forma em gotas facilita muito. Sinto que o produto realmente funciona, resultados consistentes."</p>
+          <p class="text-sm text-gray-500">— Roberto, 38 anos</p>
+        </div>
+
+        <div class="card-glow rounded-xl p-6">
+          <div class="flex gap-1 mb-4">
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+            <span class="text-yellow-400">★</span>
+          </div>
+          <p class="text-gray-300 mb-4">"Comprei o plano de 3 frascos e valeu cada centavo. Recomendo para todos os amigos!"</p>
+          <p class="text-sm text-gray-500">— André, 45 anos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que Elefantol -->
+  <section class="py-12 md:py-20 bg-black/30">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="heading-font text-3xl md:text-5xl text-center mb-12">POR QUE ESCOLHER ELEFANTOL?</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="text-5xl mb-4">⚡</div>
+          <h3 class="font-bold text-xl mb-3">Energia Explosiva</h3>
+          <p class="text-gray-400">Aumente sua disposição e vitalidade no dia a dia com ingredientes naturais potentes</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-5xl mb-4">💪</div>
+          <h3 class="font-bold text-xl mb-3">Performance Superior</h3>
+          <p class="text-gray-400">Melhore sua confiança e firmeza nos momentos que importam</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-5xl mb-4">🌿</div>
+          <h3 class="font-bold text-xl mb-3">100% Natural</h3>
+          <p class="text-gray-400">Fórmula com ativos naturais, absorção rápida em gotas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA WhatsApp -->
+  <section class="py-12 md:py-20">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="card-glow rounded-2xl p-8 md:p-12 text-center">
+        <div class="text-5xl mb-4">💬</div>
+        <h2 class="heading-font text-3xl md:text-4xl mb-4">FALE COM UM ESPECIALISTA AGORA</h2>
+        <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+          Tem dúvidas sobre qual plano escolher? Nossa equipe está pronta para te ajudar via WhatsApp.
+        </p>
+        <a href="https://wa.me/5538991249868?text=Quero%20saber%20mais%20sobre%20o%20Poder%20do%20Elefante%20%F0%9F%90%98!" target="_blank" class="btn-primary inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-lg">
+          <span>Chamar no WhatsApp</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black/50 border-t border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-6">
+        <div class="heading-font text-2xl gradient-text mb-4">ELEFANTOL</div>
+        <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-400 mb-4">
+          <a href="#" class="hover:text-white transition">Política de Privacidade</a>
+          <a href="#" class="hover:text-white transition">Termos de Uso</a>
+          <a href="#" class="hover:text-white transition">Contato</a>
+        </div>
+        <p class="text-xs text-gray-500 mb-2">CNPJ: 00.000.000/0000-00</p>
+      </div>
+      <div class="border-t border-white/10 pt-6 text-center">
+        <p class="text-xs text-gray-500 leading-relaxed max-w-3xl mx-auto">
+          Suplemento alimentar em gotas. Não é medicamento. Não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença.
+          Os resultados podem variar de pessoa para pessoa conforme organismo e hábitos. Sempre consulte um profissional de saúde antes de iniciar o uso.
+          Imagens meramente ilustrativas. Venda proibida para menores de 18 anos.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA Mobile (dentro do modal) -->
+  <div id="sticky-cta-mobile" class="sticky-cta-mobile">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <p class="text-xs text-gray-400">Total</p>
+        <p class="text-lg font-bold gradient-text" id="sticky-total">R$ 297</p>
+      </div>
+      <button onclick="generatePix()" class="btn-primary px-6 py-3 rounded-full font-bold flex-1">
+        Finalizar Pedido
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // CONFIGURAÇÃO DE APIS
+    // ============================================
+
+    const SUPABASE_URL = 'https://zglswydxqaxaqggrpkye.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpnbHN3eWR4cWF4YXFnZ3Jwa3llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA1NDMyOTAsImV4cCI6MjA3NjExOTI5MH0.2D8Cfucy8_IWV36Y7q69aOjGHpesVd8ICCv4hiGg5Mg';
+    const CYBERHUB_PUBLIC_KEY = 'pk_r36LQP7XtAUJ4TdDTnsBndUJx2ImgwM_7AYEBGMJNL6Di7-c';
+    const CYBERHUB_SECRET_KEY = 'sk_ve7CTPyhPL__775mtet0lJQTY4gTS00nX6WZU_ThtnYzoPPg';
+    const CYBERHUB_API_URL = 'https://api.cyberhubpagamentos.com/v1/transactions';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // ============================================
+    // ESTADO GLOBAL
+    // ============================================
+
+    let globalTimerSeconds = 15 * 60; // 15 minutos
+    let pixTimerSeconds = 15 * 60;
+    let globalTimerInterval = null;
+    let pixTimerInterval = null;
+    let currentOffer = {
+      id: 'ELEF-3',
+      sku: 'PODER-MAXIMO',
+      price: 297,
+      name: 'Poder Máximo',
+      subtitle: '3 Frascos • 90ml',
+      savings: 294,
+      bumps: []
+    };
+
+    // ============================================
+    // INICIALIZAÇÃO
+    // ============================================
+
+    async function init() {
+      // Inicializar CyberPay com chave pública
+      try {
+        if (typeof CyberPay !== 'undefined') {
+          await CyberPay.setPublicKey(CYBERHUB_PUBLIC_KEY);
+          console.log('CyberPay inicializado com sucesso');
+        } else {
+          console.warn('CyberPay não está disponível');
+        }
+      } catch (error) {
+        console.error('Erro ao inicializar CyberPay:', error);
+      }
+
+      // Carregar offer da URL ou sessionStorage
+      const urlParams = new URLSearchParams(window.location.search);
+      const offerParam = urlParams.get('offer');
+      const segmentParam = urlParams.get('segment');
+
+      if (offerParam) {
+        sessionStorage.setItem('selectedOffer', offerParam);
+        preselectOffer(offerParam);
+      } else {
+        const stored = sessionStorage.getItem('selectedOffer');
+        if (stored) preselectOffer(stored);
+      }
+
+      if (segmentParam) {
+        showSegmentBadge(segmentParam);
+      }
+
+      // Iniciar timer global
+      startGlobalTimer();
+
+      // Máscaras
+      setupInputMasks();
+    }
+
+    function preselectOffer(offerId) {
+      const card = document.querySelector(`[data-offer="${offerId}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+          card.style.transform = 'scale(1)';
+        }, 1000);
+      }
+    }
+
+    function showSegmentBadge(segment) {
+      const badge = document.getElementById('profile-badge');
+      const profileName = document.getElementById('profile-name');
+
+      const segments = {
+        explorador: { name: 'EXPLORADOR DO PODER', text: 'recomendado pelo seu quiz' },
+        guardiao: { name: 'GUARDIÃO DA FORÇA', text: 'recomendado pelo seu quiz' },
+        tita: { name: 'TITÃ IMPLACÁVEL', text: 'recomendado pelo seu quiz' }
+      };
+
+      const seg = segments[segment];
+      if (seg) {
+        profileName.textContent = `${seg.name} • ${seg.text}`;
+        badge.style.display = 'inline-block';
+      }
+    }
+
+    // ============================================
+    // TIMERS
+    // ============================================
+
+    function startGlobalTimer() {
+      updateGlobalTimerDisplay();
+      globalTimerInterval = setInterval(() => {
+        globalTimerSeconds--;
+        updateGlobalTimerDisplay();
+
+        if (globalTimerSeconds <= 0) {
+          clearInterval(globalTimerInterval);
+          disableAllCTAs();
+        }
+      }, 1000);
+    }
+
+    function updateGlobalTimerDisplay() {
+      const minutes = Math.floor(globalTimerSeconds / 60);
+      const seconds = globalTimerSeconds % 60;
+      document.getElementById('global-timer').textContent =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+
+    function startPixTimer() {
+      pixTimerSeconds = 15 * 60;
+      updatePixTimerDisplay();
+
+      if (pixTimerInterval) clearInterval(pixTimerInterval);
+
+      pixTimerInterval = setInterval(() => {
+        pixTimerSeconds--;
+        updatePixTimerDisplay();
+
+        if (pixTimerSeconds <= 0) {
+          clearInterval(pixTimerInterval);
+          alert('Tempo para pagamento expirado. Gere um novo código PIX.');
+        }
+      }, 1000);
+    }
+
+    function updatePixTimerDisplay() {
+      const minutes = Math.floor(pixTimerSeconds / 60);
+      const seconds = pixTimerSeconds % 60;
+      const display = document.getElementById('pix-timer');
+      if (display) {
+        display.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+      }
+    }
+
+    function disableAllCTAs() {
+      document.querySelectorAll('[data-offer]').forEach(card => {
+        const btn = card.querySelector('button');
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.textContent = 'Oferta Expirada';
+      });
+      alert('Oferta expirada — atualize a página para tentar novamente.');
+    }
+
+    // ============================================
+    // MODAL DE CHECKOUT
+    // ============================================
+
+    function openCheckoutModal(offerId, sku, price) {
+      const offers = {
+        'ELEF-1': { name: 'Despertar', subtitle: '1 Frasco • 30ml', savings: 40, bumps: ['ELEF-3', 'ELEF-5'] },
+        'ELEF-3': { name: 'Poder Máximo', subtitle: '3 Frascos • 90ml', savings: 294, bumps: ['ELEF-5'] },
+        'ELEF-5': { name: 'Força do Titã', subtitle: '5 Frascos • 150ml', savings: 588, bumps: [] }
+      };
+
+      currentOffer = {
+        id: offerId,
+        sku: sku,
+        price: price,
+        ...offers[offerId],
+        bumps: []
+      };
+
+      document.getElementById('modal-title').textContent = currentOffer.name.toUpperCase();
+      document.getElementById('modal-subtitle').textContent = currentOffer.subtitle;
+      updateModalPrices();
+      renderOrderBumps(offers[offerId].bumps);
+
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Reset payment view
+      document.getElementById('pix-initial').classList.remove('hidden');
+      document.getElementById('pix-generated').classList.add('hidden');
+
+      // Mobile sticky CTA
+      if (window.innerWidth <= 768) {
+        document.getElementById('sticky-cta-mobile').classList.add('show');
+      }
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+      document.getElementById('sticky-cta-mobile').classList.remove('show');
+      if (pixTimerInterval) clearInterval(pixTimerInterval);
+    }
+
+    function updateModalPrices() {
+      const subtotal = currentOffer.price + currentOffer.bumps.reduce((sum, b) => sum + b.price, 0);
+      const savings = currentOffer.savings + currentOffer.bumps.reduce((sum, b) => sum + b.savings, 0);
+
+      document.getElementById('modal-subtotal').textContent = `R$ ${subtotal}`;
+      document.getElementById('modal-savings').textContent = `R$ ${savings}`;
+      document.getElementById('modal-total').textContent = `R$ ${subtotal}`;
+      document.getElementById('sticky-total').textContent = `R$ ${subtotal}`;
+    }
+
+    function renderOrderBumps(bumpIds) {
+      if (bumpIds.length === 0) {
+        document.getElementById('order-bumps').innerHTML = '';
+        return;
+      }
+
+      const bumpsData = {
+        'ELEF-3': { name: 'Poder Máximo', subtitle: '3 Frascos', price: 297, savings: 294 },
+        'ELEF-5': { name: 'Força do Titã', subtitle: '5 Frascos', price: 397, savings: 588 }
+      };
+
+      const html = bumpIds.map(id => {
+        const bump = bumpsData[id];
+        return `
+          <div class="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/30 rounded-xl p-4">
+            <div class="flex items-start gap-3">
+              <div class="order-bump-toggle" onclick="toggleBump('${id}', ${bump.price}, ${bump.savings})" id="bump-${id}"></div>
+              <div class="flex-1">
+                <p class="font-bold text-white mb-1">🔥 Upgrade recomendado: ${bump.name}</p>
+                <p class="text-sm text-gray-400 mb-2">${bump.subtitle} • Economize R$ ${bump.savings}</p>
+                <p class="text-xs text-gray-500">Upgrade recomendado para mais constância e melhor custo por dia.</p>
+              </div>
+              <div class="text-right">
+                <p class="text-sm text-gray-400 line-through">R$ ${bump.price + bump.savings}</p>
+                <p class="font-bold text-lg gradient-text">R$ ${bump.price}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('order-bumps').innerHTML = html;
+    }
+
+    function toggleBump(bumpId, price, savings) {
+      const toggle = document.getElementById(`bump-${bumpId}`);
+      const isActive = toggle.classList.contains('active');
+
+      if (isActive) {
+        toggle.classList.remove('active');
+        currentOffer.bumps = currentOffer.bumps.filter(b => b.id !== bumpId);
+      } else {
+        toggle.classList.add('active');
+        currentOffer.bumps.push({ id: bumpId, price, savings });
+      }
+
+      updateModalPrices();
+    }
+
+    // ============================================
+    // PAGAMENTO
+    // ============================================
+
+    function switchPaymentTab(tab) {
+      const tabPix = document.getElementById('tab-pix');
+      const tabCard = document.getElementById('tab-card');
+      const pixContent = document.getElementById('pix-content');
+      const cardContent = document.getElementById('card-content');
+
+      if (tab === 'pix') {
+        tabPix.classList.remove('bg-white/5', 'text-gray-400');
+        tabPix.classList.add('bg-gradient-to-r', 'from-red-600', 'to-orange-600', 'text-white');
+        tabCard.classList.remove('bg-gradient-to-r', 'from-red-600', 'to-orange-600', 'text-white');
+        tabCard.classList.add('bg-white/5', 'text-gray-400');
+
+        pixContent.classList.remove('hidden');
+        cardContent.classList.add('hidden');
+      } else if (tab === 'card') {
+        tabCard.classList.remove('bg-white/5', 'text-gray-400', 'cursor-not-allowed');
+        tabCard.classList.add('bg-gradient-to-r', 'from-red-600', 'to-orange-600', 'text-white');
+        tabPix.classList.remove('bg-gradient-to-r', 'from-red-600', 'to-orange-600', 'text-white');
+        tabPix.classList.add('bg-white/5', 'text-gray-400');
+
+        cardContent.classList.remove('hidden');
+        pixContent.classList.add('hidden');
+      }
+    }
+
+    // Funções auxiliares
+    function getAuthHeader() {
+      const credentials = btoa(`${CYBERHUB_PUBLIC_KEY}:${CYBERHUB_SECRET_KEY}`);
+      return `Basic ${credentials}`;
+    }
+
+    function generateOrderNumber() {
+      const timestamp = Date.now().toString().slice(-6);
+      const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+      return `ORD-${timestamp}${random}`;
+    }
+
+    async function createOrderInDatabase(orderData) {
+      const orderNumber = generateOrderNumber();
+
+      const { data, error } = await supabase
+        .from('orders')
+        .insert([{
+          order_number: orderNumber,
+          customer_name: orderData.customerName,
+          customer_email: orderData.customerEmail,
+          customer_phone: orderData.customerPhone,
+          customer_cpf: orderData.customerCpf || null,
+          cep: orderData.cep,
+          address: orderData.address,
+          number: orderData.number,
+          complement: orderData.complement || '',
+          neighborhood: orderData.neighborhood,
+          city: orderData.city,
+          state: orderData.state,
+          offer_id: orderData.offerId,
+          offer_name: orderData.offerName,
+          quantity: orderData.quantity || 1,
+          unit_price: orderData.unitPrice,
+          subtotal: orderData.subtotal,
+          order_bump: orderData.orderBump || false,
+          order_bump_price: orderData.orderBumpPrice || 0,
+          shipping_cost: 0,
+          total_amount: orderData.totalAmount,
+          payment_method: orderData.paymentMethod,
+          payment_status: 'pending',
+          quiz_segment: sessionStorage.getItem('quizSegment') || null,
+          quiz_score: sessionStorage.getItem('quizScore') || null
+        }])
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Error creating order:', error);
+        throw new Error('Erro ao criar pedido no banco de dados');
+      }
+
+      return data;
+    }
+
+    async function updateOrderPayment(orderId, paymentData) {
+      const updateData = {
+        transaction_id: paymentData.transactionId,
+        payment_status: paymentData.status,
+        updated_at: new Date().toISOString()
+      };
+
+      if (paymentData.pixQrCode) updateData.pix_qr_code = paymentData.pixQrCode;
+      if (paymentData.pixCode) updateData.pix_code = paymentData.pixCode;
+      if (paymentData.boletoCode) updateData.boleto_code = paymentData.boletoCode;
+      if (paymentData.boletoUrl) updateData.boleto_url = paymentData.boletoUrl;
+      if (paymentData.cardLastDigits) updateData.card_last_digits = paymentData.cardLastDigits;
+      if (paymentData.installments) updateData.installments = paymentData.installments;
+      if (paymentData.status === 'paid') updateData.paid_at = new Date().toISOString();
+
+      const { data, error } = await supabase
+        .from('orders')
+        .update(updateData)
+        .eq('id', orderId)
+        .select()
+        .single();
+
+      if (error) {
+        console.error('Error updating order:', error);
+        throw new Error('Erro ao atualizar pedido');
+      }
+
+      return data;
+    }
+
+    async function generatePixQRCode({ orderData, totalAmount }) {
+      try {
+        const order = await createOrderInDatabase({
+          ...orderData,
+          paymentMethod: 'pix',
+          totalAmount: totalAmount
+        });
+
+        const payload = {
+          amount: Math.round(totalAmount * 100),
+          paymentMethod: 'pix',
+          customer: {
+            name: orderData.customerName,
+            email: orderData.customerEmail,
+            phone: orderData.customerPhone,
+            document: orderData.customerCpf || ''
+          },
+          metadata: {
+            order_id: order.id,
+            order_number: order.order_number
+          }
+        };
+
+        const response = await fetch(CYBERHUB_API_URL, {
+          method: 'POST',
+          headers: {
+            'Authorization': getAuthHeader(),
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.message || 'Erro ao processar pagamento PIX');
+        }
+
+        const data = await response.json();
+
+        await updateOrderPayment(order.id, {
+          transactionId: data.id || data.transaction_id,
+          status: 'processing',
+          pixQrCode: data.qr_code || data.qrCode || data.pix_qr_code,
+          pixCode: data.qr_code_text || data.qrCodeText || data.pix_code || data.code
+        });
+
+        return {
+          success: true,
+          order: order,
+          qrCodeBase64: data.qr_code || data.qrCode || data.pix_qr_code,
+          payload: data.qr_code_text || data.qrCodeText || data.pix_code || data.code,
+          expiresAt: Date.now() + 15 * 60 * 1000
+        };
+      } catch (error) {
+        console.error('PIX payment error:', error);
+        throw error;
+      }
+    }
+
+    async function generatePix() {
+      const form = document.getElementById('checkout-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const formData = new FormData(form);
+      const customer = Object.fromEntries(formData);
+
+      const orderBumpChecked = document.getElementById('order-bump-checkbox')?.checked || false;
+      const orderBumpPrice = orderBumpChecked ? 47 : 0;
+      const subtotal = currentOffer.price;
+      const totalAmount = subtotal + orderBumpPrice;
+
+      const orderData = {
+        customerName: customer.name,
+        customerEmail: customer.email,
+        customerPhone: customer.whatsapp,
+        customerCpf: customer.cpf,
+        cep: customer.cep,
+        address: customer.address,
+        number: customer.number,
+        complement: customer.complement || '',
+        neighborhood: customer.neighborhood,
+        city: customer.city,
+        state: customer.state,
+        offerId: currentOffer.id,
+        offerName: currentOffer.name,
+        quantity: currentOffer.quantity || 1,
+        unitPrice: currentOffer.price,
+        subtotal: subtotal,
+        orderBump: orderBumpChecked,
+        orderBumpPrice: orderBumpPrice
+      };
+
+      try {
+        const btn = event.target;
+        const originalText = btn.textContent;
+        btn.textContent = 'Gerando PIX...';
+        btn.disabled = true;
+
+        const { qrCodeBase64, payload, order } = await generatePixQRCode({
+          orderData: orderData,
+          totalAmount: totalAmount
+        });
+
+        document.getElementById('pix-qr-code').src = qrCodeBase64;
+        document.getElementById('pix-payload').value = payload;
+
+        document.getElementById('pix-initial').classList.add('hidden');
+        document.getElementById('pix-generated').classList.remove('hidden');
+
+        sessionStorage.setItem('currentOrderId', order.id);
+        sessionStorage.setItem('currentOrderNumber', order.order_number);
+
+        startPixTimer();
+
+        btn.textContent = originalText;
+        btn.disabled = false;
+
+      } catch (error) {
+        console.error('Erro ao gerar PIX:', error);
+        const btn = event.target;
+        btn.textContent = 'Gerar QR Code PIX';
+        btn.disabled = false;
+        alert('Erro ao gerar PIX: ' + error.message);
+      }
+    }
+
+    async function processCreditCardPayment() {
+      const form = document.getElementById('checkout-form');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const cardNumber = document.querySelector('input[name="card-number"]').value;
+      const cardHolder = document.querySelector('input[name="card-holder"]').value;
+      const cardExpiry = document.querySelector('input[name="card-expiry"]').value;
+      const cardCvv = document.querySelector('input[name="card-cvv"]').value;
+      const installments = document.querySelector('select[name="installments"]').value;
+
+      if (!cardNumber || !cardHolder || !cardExpiry || !cardCvv) {
+        alert('Por favor, preencha todos os dados do cartão');
+        return;
+      }
+
+      const formData = new FormData(form);
+      const customer = Object.fromEntries(formData);
+
+      const orderBumpChecked = document.getElementById('order-bump-checkbox')?.checked || false;
+      const orderBumpPrice = orderBumpChecked ? 47 : 0;
+      const subtotal = currentOffer.price;
+      const totalAmount = subtotal + orderBumpPrice;
+
+      const [expiryMonth, expiryYear] = cardExpiry.split('/');
+
+      const orderData = {
+        customerName: customer.name,
+        customerEmail: customer.email,
+        customerPhone: customer.whatsapp,
+        customerCpf: customer.cpf,
+        cep: customer.cep,
+        address: customer.address,
+        number: customer.number,
+        complement: customer.complement || '',
+        neighborhood: customer.neighborhood,
+        city: customer.city,
+        state: customer.state,
+        offerId: currentOffer.id,
+        offerName: currentOffer.name,
+        quantity: currentOffer.quantity || 1,
+        unitPrice: currentOffer.price,
+        subtotal: subtotal,
+        orderBump: orderBumpChecked,
+        orderBumpPrice: orderBumpPrice
+      };
+
+      try {
+        const btn = event.target;
+        const originalText = btn.textContent;
+        btn.textContent = 'Gerando Token...';
+        btn.disabled = true;
+
+        if (typeof CyberPay === 'undefined') {
+          throw new Error('CyberPay não está disponível. Recarregue a página e tente novamente.');
+        }
+
+        const card = {
+          number: cardNumber.replace(/\s/g, ''),
+          holderName: cardHolder,
+          expMonth: parseInt(expiryMonth),
+          expYear: parseInt('20' + expiryYear),
+          cvv: cardCvv
+        };
+
+        btn.textContent = 'Tokenizando Cartão...';
+        const cardToken = await CyberPay.encrypt(card);
+        console.log('Token gerado com sucesso');
+
+        btn.textContent = 'Criando Pedido...';
+        const order = await createOrderInDatabase({
+          ...orderData,
+          paymentMethod: 'credit_card',
+          totalAmount: totalAmount
+        });
+
+        btn.textContent = 'Processando Pagamento...';
+        const payload = {
+          amount: Math.round(totalAmount * 100),
+          paymentMethod: 'credit_card',
+          installments: parseInt(installments),
+          cardToken: cardToken,
+          customer: {
+            name: orderData.customerName,
+            email: orderData.customerEmail,
+            phone: orderData.customerPhone,
+            document: orderData.customerCpf || ''
+          },
+          billing: {
+            address: orderData.address,
+            number: orderData.number,
+            complement: orderData.complement || '',
+            neighborhood: orderData.neighborhood,
+            city: orderData.city,
+            state: orderData.state,
+            zip_code: orderData.cep
+          },
+          metadata: {
+            order_id: order.id,
+            order_number: order.order_number
+          }
+        };
+
+        const response = await fetch(CYBERHUB_API_URL, {
+          method: 'POST',
+          headers: {
+            'Authorization': getAuthHeader(),
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.message || 'Erro ao processar pagamento com cartão');
+        }
+
+        const data = await response.json();
+        const status = data.status === 'approved' || data.status === 'paid' ? 'paid' : 'processing';
+
+        await updateOrderPayment(order.id, {
+          transactionId: data.id || data.transaction_id,
+          status: status,
+          cardLastDigits: cardNumber.replace(/\s/g, '').slice(-4),
+          installments: parseInt(installments)
+        });
+
+        sessionStorage.setItem('currentOrderId', order.id);
+        sessionStorage.setItem('currentOrderNumber', order.order_number);
+
+        btn.textContent = originalText;
+        btn.disabled = false;
+
+        if (status === 'paid') {
+          alert('✅ Pagamento aprovado!\n\nPedido #' + order.order_number + ' confirmado.\n\nVocê receberá um email de confirmação em instantes.');
+          window.location.href = '/obrigado.html?order=' + order.order_number;
+        } else {
+          alert('⏳ Pagamento em processamento.\n\nPedido #' + order.order_number + '\n\nVocê receberá um email de confirmação em breve.');
+        }
+
+      } catch (error) {
+        console.error('Erro ao processar cartão:', error);
+        const btn = event.target;
+        btn.textContent = 'Finalizar Pagamento com Cartão';
+        btn.disabled = false;
+
+        let errorMessage = 'Erro ao processar pagamento: ' + error.message;
+        if (error.message.includes('CyberPay')) {
+          errorMessage = 'Sistema de pagamento não disponível. Por favor, recarregue a página e tente novamente.';
+        }
+        alert(errorMessage);
+      }
+    }
+
+    function copyPixCode() {
+      const input = document.getElementById('pix-payload');
+      input.select();
+      document.execCommand('copy');
+
+      const btn = event.target;
+      const originalText = btn.textContent;
+      btn.textContent = 'Copiado!';
+      setTimeout(() => {
+        btn.textContent = originalText;
+      }, 2000);
+    }
+
+    // ============================================
+    // ACCORDION
+    // ============================================
+
+    function toggleAccordion(index) {
+      const accordions = document.querySelectorAll('.accordion-content');
+      const buttons = document.querySelectorAll('.accordion-button');
+      const content = accordions[index];
+      const button = buttons[index];
+      const icon = button.querySelector('span:last-child');
+
+      const isOpen = content.classList.contains('open');
+
+      accordions.forEach(acc => acc.classList.remove('open'));
+      buttons.forEach(btn => btn.querySelector('span:last-child').textContent = '+');
+
+      if (!isOpen) {
+        content.classList.add('open');
+        icon.textContent = '−';
+      }
+    }
+
+    // ============================================
+    // MÁSCARAS DE INPUT
+    // ============================================
+
+    function setupInputMasks() {
+      // CPF
+      const cpfInput = document.querySelector('input[name="cpf"]');
+      cpfInput?.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        e.target.value = value;
+      });
+
+      // WhatsApp
+      const whatsappInput = document.querySelector('input[name="whatsapp"]');
+      whatsappInput?.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+        value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+        e.target.value = value;
+      });
+
+      // CEP
+      const cepInput = document.querySelector('input[name="cep"]');
+      cepInput?.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/^(\d{5})(\d)/, '$1-$2');
+        e.target.value = value;
+      });
+
+      // Número do Cartão
+      const cardNumberInput = document.getElementById('card-number');
+      cardNumberInput?.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+        e.target.value = value;
+      });
+
+      // Validade do Cartão
+      const cardExpiryInput = document.getElementById('card-expiry');
+      cardExpiryInput?.addEventListener('input', (e) => {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length >= 2) {
+          value = value.slice(0, 2) + '/' + value.slice(2, 4);
+        }
+        e.target.value = value;
+      });
+
+      // CVV
+      const cardCvvInput = document.querySelector('input[name="card-cvv"]');
+      cardCvvInput?.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+      });
+    }
+
+    // ============================================
+    // UTILS
+    // ============================================
+
+    function scrollToOffers() {
+      document.getElementById('offers-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ============================================
+    // INIT ON LOAD
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', init);
+
+    // ============================================
+    // TESTES RÁPIDOS (comentados para referência)
+    // ============================================
+
+    /*
+    TESTES:
+
+    1. Deep-link: abrir checkout.html?offer=ELEF-5&segment=tita
+       - Deve pré-selecionar "Força do Titã"
+       - Deve mostrar badge "TITÃ IMPLACÁVEL"
+
+    2. Modal workflow:
+       - Clicar em qualquer CTA de oferta
+       - Preencher dados válidos
+       - Clicar "Gerar QR Code Pix"
+       - Área do QR deve aparecer com placeholder e contador 15:00
+
+    3. Order bumps:
+       - Abrir modal de ELEF-1
+       - Ativar bump ELEF-3
+       - Total deve recalcular
+       - Desativar bump
+       - Total deve voltar ao original
+
+    4. Timer global:
+       - Aguardar cronômetro chegar a 00:00
+       - Todos os CTAs devem desabilitar
+       - Alert deve aparecer
+
+    5. Mobile (360x800):
+       - Sem overflow horizontal
+       - Botões legíveis e grandes
+       - Teclado não quebra layout
+       - Sticky CTA aparece ao abrir modal
+    */
+  </script>
+
+</body>
+</html>

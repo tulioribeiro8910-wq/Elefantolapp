@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELEFANTOL - Potência e Performance Masculina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .bg-animated {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(234, 88, 12, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+      z-index: 0;
+      animation: bgPulse 8s ease-in-out infinite;
+    }
+
+    @keyframes bgPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff, #dc2626, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text p {
+      font-size: 24px;
+      color: #d1d5db;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: white;
+      padding: 24px 48px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      box-shadow: 0 10px 40px rgba(220, 38, 38, 0.4);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(220, 38, 38, 0.6);
+    }
+
+    .hero-image {
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 30px 60px rgba(220, 38, 38, 0.5));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .section-title {
+      font-size: 56px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 20px;
+      color: #9ca3af;
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .benefits-section {
+      padding: 120px 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 48px 32px;
+      text-align: center;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(220, 38, 38, 0.5);
+      background: rgba(220, 38, 38, 0.05);
+    }
+
+    .benefit-icon {
+      font-size: 56px;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .benefit-card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .benefit-card p {
+      font-size: 16px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .pricing-section {
+      padding: 120px 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(220, 38, 38, 0.03) 50%, transparent 100%);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 80px;
+    }
+
+    .price-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(20, 20, 20, 0.9));
+      border: 2px solid rgba(220, 38, 38, 0.3);
+      border-radius: 32px;
+      padding: 48px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .price-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(220, 38, 38, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.5s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-20px) scale(1.02);
+      border-color: #eab308;
+      box-shadow: 0 40px 100px rgba(220, 38, 38, 0.5);
+    }
+
+    .price-card:hover::after {
+      animation: shine 1s ease-in-out;
+    }
+
+    @keyframes shine {
+      0% { top: -50%; left: -50%; }
+      100% { top: 150%; left: 150%; }
+    }
+
+    .price-card.featured {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(234, 88, 12, 0.15));
+      border-color: #eab308;
+      transform: scale(1.05);
+      box-shadow: 0 30px 80px rgba(220, 38, 38, 0.4);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #eab308, #f59e0b);
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #000;
+      box-shadow: 0 10px 30px rgba(234, 179, 8, 0.5);
+    }
+
+    .price-header {
+      text-align: center;
+      margin-top: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-title {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .price-subtitle {
+      font-size: 16px;
+      color: #d1d5db;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price-value {
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-old {
+      font-size: 24px;
+      color: #9ca3af;
+      text-decoration: line-through;
+      margin-bottom: 8px;
+    }
+
+    .price-current {
+      font-size: 64px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .price-savings {
+      font-size: 16px;
+      color: #10b981;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .price-features li:last-child {
+      border-bottom: none;
+    }
+
+    .price-features svg {
+      width: 24px;
+      height: 24px;
+      color: #10b981;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .price-features span {
+      font-size: 16px;
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .btn-purchase {
+      width: 100%;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #fff;
+      padding: 20px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-purchase:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(220, 38, 38, 0.6);
+    }
+
+    .price-card.recommended {
+      border: 3px solid #C8A951;
+      box-shadow: 0 0 40px rgba(200, 169, 81, 0.4);
+      transform: scale(1.08);
+    }
+
+    .price-card.recommended .price-badge {
+      background: linear-gradient(135deg, #C8A951, #FFD700);
+      color: #000;
+    }
+
+    .recommended-badge {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #C8A951, #FFD700);
+      color: #000;
+      padding: 10px 24px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(200, 169, 81, 0.5);
+      z-index: 10;
+    }
+
+    .help-section {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .help-text {
+      font-size: 18px;
+      color: #9ca3af;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .btn-help {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-help:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(16, 185, 129, 0.5);
+      background: linear-gradient(135deg, #059669, #047857);
+    }
+
+    .btn-help svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer {
+      padding: 80px 0 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-disclaimer {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-disclaimer p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #9ca3af;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom p {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .hero-text h1 {
+        font-size: 56px;
+      }
+
+      .benefits-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-card.featured {
+        transform: scale(1);
+      }
+
+      .price-card.recommended {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .hero {
+        padding: 60px 0;
+        min-height: auto;
+      }
+
+      .hero-text h1 {
+        font-size: 40px;
+      }
+
+      .hero-text p {
+        font-size: 18px;
+      }
+
+      .cta-button {
+        padding: 20px 40px;
+        font-size: 18px;
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+        margin-bottom: 48px;
+      }
+
+      .benefits-section,
+      .pricing-section {
+        padding: 80px 0;
+      }
+
+      .benefit-card {
+        padding: 36px 24px;
+      }
+
+      .pricing-grid {
+        gap: 48px;
+        margin-top: 60px;
+      }
+
+      .price-card {
+        padding: 40px 28px;
+      }
+
+      .price-title {
+        font-size: 28px;
+      }
+
+      .price-current {
+        font-size: 48px;
+      }
+
+      .price-features li {
+        padding: 14px 0;
+      }
+
+      .price-features span {
+        font-size: 15px;
+      }
+
+      .btn-purchase {
+        padding: 18px;
+        font-size: 16px;
+      }
+
+      .footer-disclaimer {
+        padding: 24px;
+      }
+
+      .btn-help {
+        padding: 16px 32px;
+        font-size: 16px;
+        width: 100%;
+      }
+
+      .help-text {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .price-card {
+        padding: 32px 20px;
+      }
+
+      .price-title {
+        font-size: 24px;
+      }
+
+      .price-current {
+        font-size: 40px;
+      }
+    }
+    .quiz-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.98);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .quiz-overlay.hidden {
+      display: none;
+    }
+
+    .quiz-container {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.95);
+      border-radius: 32px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      margin: 20px auto;
+    }
+
+    .quiz-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .quiz-logo {
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .quiz-title {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .quiz-subtitle {
+      font-size: 18px;
+      color: #9ca3af;
+    }
+
+    .quiz-progress-container {
+      margin-bottom: 40px;
+      display: none;
+    }
+
+    .quiz-progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .quiz-progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626, #ea580c);
+      border-radius: 20px;
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+
+    .quiz-card {
+      min-height: 400px;
+      position: relative;
+    }
+
+    .quiz-step {
+      display: none;
+      animation: quizFadeIn 0.5s ease;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    @keyframes quizFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .quiz-icon-circle {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: 0 auto 24px;
+    }
+
+    .quiz-step-badge {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.2);
+      color: #fbbf24;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-step-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .quiz-step-description {
+      font-size: 16px;
+      color: #9ca3af;
+      margin-bottom: 32px;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .quiz-multi-select-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .quiz-option-button {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .quiz-option-button:hover {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .quiz-option-button.selected {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.3), rgba(234, 88, 12, 0.3));
+      border-color: #ea580c;
+    }
+
+    .quiz-option-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .quiz-option-desc {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    .quiz-nav-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .quiz-btn {
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .quiz-btn-back {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      flex: 1;
+    }
+
+    .quiz-btn-back:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .quiz-btn-next {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #fff;
+      flex: 2;
+    }
+
+    .quiz-btn-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+    }
+
+    .quiz-btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quiz-result-container {
+      display: none;
+      text-align: center;
+      animation: quizFadeIn 0.5s ease;
+    }
+
+    .quiz-result-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-result-title {
+      font-size: 40px;
+      font-weight: 900;
+      margin-bottom: 32px;
+      line-height: 1.2;
+    }
+
+    .quiz-power-meter-container {
+      max-width: 400px;
+      margin: 0 auto 32px;
+    }
+
+    .quiz-power-meter-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .quiz-power-meter-bar {
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .quiz-power-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      border-radius: 20px;
+      transition: width 1s ease;
+      width: 0%;
+    }
+
+    .quiz-result-description {
+      font-size: 18px;
+      color: #9ca3af;
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .quiz-btn-cta {
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #fff;
+      padding: 24px 48px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 20px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 40px rgba(220, 38, 38, 0.4);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .quiz-btn-cta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(220, 38, 38, 0.6);
+    }
+
+    .quiz-disclaimer {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 32px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .quiz-overlay {
+        padding: 10px;
+        align-items: flex-start;
+      }
+
+      .quiz-container {
+        padding: 20px 16px;
+        border-radius: 20px;
+        margin: 10px auto;
+        max-height: 95vh;
+        overflow-y: auto;
+      }
+
+      .quiz-header {
+        margin-bottom: 32px;
+      }
+
+      .quiz-logo {
+        font-size: 28px;
+        margin-bottom: 16px;
+      }
+
+      .quiz-title {
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+      .quiz-subtitle {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .quiz-progress-container {
+        margin-bottom: 28px;
+      }
+
+      .quiz-card {
+        min-height: 300px;
+      }
+
+      .quiz-icon-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 36px;
+        margin-bottom: 20px;
+      }
+
+      .quiz-step-badge {
+        font-size: 11px;
+        padding: 6px 16px;
+        margin-bottom: 16px;
+      }
+
+      .quiz-step-title {
+        font-size: 22px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+      }
+
+      .quiz-step-description {
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+
+      .quiz-options-grid {
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .quiz-multi-select-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .quiz-option-button {
+        padding: 18px 16px;
+        font-size: 15px;
+        border-radius: 12px;
+      }
+
+      .quiz-option-title {
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+
+      .quiz-option-desc {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .quiz-nav-buttons {
+        gap: 10px;
+        margin-top: 24px;
+        flex-direction: column;
+      }
+
+      .quiz-btn {
+        padding: 14px 24px;
+        font-size: 15px;
+        width: 100%;
+      }
+
+      .quiz-btn-back {
+        order: 2;
+      }
+
+      .quiz-btn-next {
+        order: 1;
+      }
+
+      .quiz-result-badge {
+        font-size: 11px;
+        padding: 6px 16px;
+        margin-bottom: 20px;
+      }
+
+      .quiz-result-title {
+        font-size: 28px;
+        margin-bottom: 24px;
+        line-height: 1.3;
+      }
+
+      .quiz-power-meter-container {
+        margin: 0 auto 24px;
+      }
+
+      .quiz-power-meter-header {
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .quiz-power-meter-bar {
+        height: 20px;
+      }
+
+      .quiz-result-description {
+        font-size: 16px;
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+
+      .quiz-btn-cta {
+        padding: 18px 32px;
+        font-size: 16px;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .quiz-disclaimer {
+        font-size: 11px;
+        margin-top: 24px;
+        line-height: 1.5;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quiz-container {
+        padding: 16px 12px;
+      }
+
+      .quiz-title {
+        font-size: 22px;
+      }
+
+      .quiz-step-title {
+        font-size: 20px;
+      }
+
+      .quiz-option-button {
+        padding: 16px 14px;
+        font-size: 14px;
+      }
+
+      .quiz-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+
+      .quiz-btn-cta {
+        padding: 16px 28px;
+        font-size: 15px;
+      }
+
+      .quiz-consent-box {
+        padding: 18px !important;
+      }
+
+      .quiz-consent-box label {
+        gap: 12px !important;
+      }
+
+      .quiz-consent-box span {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+      }
+
+      .quiz-consent-box input[type="checkbox"] {
+        width: 22px !important;
+        height: 22px !important;
+        margin-top: 2px !important;
+      }
+    }
+
+    .quiz-option-button:active {
+      transform: scale(0.98);
+    }
+
+    .quiz-btn:active {
+      transform: scale(0.98);
+    }
+
+    .quiz-btn-cta:active {
+      transform: translateY(-3px) scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="quiz-overlay" class="quiz-overlay">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-logo">ELEFANTOL</div>
+        <h1 class="quiz-title">DESCUBRA SEU PLANO IDEAL</h1>
+        <p class="quiz-subtitle">Responda 7 perguntas rápidas e receba uma recomendação personalizada</p>
+      </div>
+
+      <div class="quiz-progress-container" id="quiz-progress-container">
+        <div class="quiz-progress-header">
+          <span class="quiz-progress-label">Progresso</span>
+          <span class="quiz-progress-value" id="quiz-progress-value">0%</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-step active" data-step="0">
+          <div class="quiz-icon-circle">🔞</div>
+          <h3 class="quiz-step-title" style="text-align: center;">Você tem mais de 18 anos?</h3>
+          <p class="quiz-step-description" style="text-align: center;">Este produto é destinado apenas para maiores de idade</p>
+
+          <div class="quiz-options-grid" style="max-width: 500px; margin: 0 auto;">
+            <button class="quiz-option-button" onclick="handleQuizAgeGate(true)">✓ Sim, tenho 18 anos ou mais</button>
+            <button class="quiz-option-button" onclick="handleQuizAgeGate(false)">✗ Não tenho 18 anos</button>
+          </div>
+
+          <div id="quiz-age-gate-message" style="display: none; margin-top: 40px; padding: 25px; background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.3); border-radius: 15px; text-align: center;">
+            <p style="color: #fbbf24;">Este produto é destinado apenas para maiores de 18 anos. Agradecemos seu interesse.</p>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="1">
+          <div class="quiz-step-badge">PASSO 1 DE 7</div>
+          <h3 class="quiz-step-title">Qual é seu objetivo principal?</h3>
+          <p class="quiz-step-description">Escolha a opção que mais se aproxima do que você busca</p>
+
+          <div class="quiz-options-grid">
+            <button class="quiz-option-button" onclick="selectQuizOption(1, 0, 1)">
+              <div class="quiz-option-title">Aumentar energia e disposição no dia a dia</div>
+              <div class="quiz-option-desc">Para ter mais pique e produtividade</div>
+            </button>
+            <button class="quiz-option-button" onclick="selectQuizOption(1, 1, 2)">
+              <div class="quiz-option-title">Sentir mais firmeza e confiança nos momentos íntimos</div>
+              <div class="quiz-option-desc">Para melhorar a performance</div>
+            </button>
+            <button class="quiz-option-button" onclick="selectQuizOption(1, 2, 2)">
+              <div class="quiz-option-title">Melhorar constância/regularidade (rotina)</div>
+              <div class="quiz-option-desc">Para manter consistência</div>
+            </button>
+            <button class="quiz-option-button" onclick="selectQuizOption(1, 3, 1)">
+              <div class="quiz-option-title">Manter o que já está bom, mas evoluir</div>
+              <div class="quiz-option-desc">Para otimizar resultados</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="2">
+          <div class="quiz-step-badge">PASSO 2 DE 7</div>
+          <h3 class="quiz-step-title">Qual sua faixa etária?</h3>
+
+          <div class="quiz-multi-select-grid">
+            <button class="quiz-option-button" onclick="selectQuizMultiOption(2, 'age', 0, 1)" data-group="age">18–24</button>
+            <button class="quiz-option-button" onclick="selectQuizMultiOption(2, 'age', 1, 2)" data-group="age">25–34</button>
+            <button class="quiz-option-button" onclick="selectQuizMultiOption(2, 'age', 2, 3)" data-group="age">35–44</button>
+            <button class="quiz-option-button" onclick="selectQuizMultiOption(2, 'age', 3, 3)" data-group="age">45–54</button>
+            <button class="quiz-option-button" onclick="selectQuizMultiOption(2, 'age', 4, 2)" data-group="age">55+</button>
+          </div>
+
+          <div class="quiz-nav-buttons">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQuizStep()">← Voltar</button>
+            <button class="quiz-btn quiz-btn-next" onclick="nextQuizStep()" id="quiz-step2-next" disabled>Continuar →</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="3">
+          <div class="quiz-step-badge">PASSO 3 DE 7</div>
+          <h3 class="quiz-step-title">Com que frequência pratica atividade física?</h3>
+
+          <div class="quiz-options-grid">
+            <button class="quiz-option-button" onclick="selectQuizOption(3, 0, 0)">Nunca</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(3, 1, 1)">1–2 vezes por semana</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(3, 2, 2)">3–4 vezes por semana</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(3, 3, 3)">5+ vezes por semana</button>
+          </div>
+
+          <div class="quiz-nav-buttons">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQuizStep()">← Voltar</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="4">
+          <div class="quiz-step-badge">PASSO 4 DE 7</div>
+          <h3 class="quiz-step-title">Como está seu nível de estresse?</h3>
+
+          <div class="quiz-multi-select-grid">
+            <button class="quiz-option-button" onclick="selectQuizOption(4, 0, 0)">Baixo</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(4, 1, 1)">Médio</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(4, 2, 2)">Alto</button>
+          </div>
+
+          <div class="quiz-nav-buttons">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQuizStep()">← Voltar</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="5">
+          <div class="quiz-step-badge">PASSO 5 DE 7</div>
+          <h3 class="quiz-step-title">Quanto você dorme por noite?</h3>
+
+          <div class="quiz-options-grid">
+            <button class="quiz-option-button" onclick="selectQuizOption(5, 0, 2)">Até 5 horas</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(5, 1, 1)">6–7 horas</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(5, 2, 0)">8 horas ou mais</button>
+          </div>
+
+          <div class="quiz-nav-buttons">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQuizStep()">← Voltar</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="6">
+          <div class="quiz-step-badge">PASSO 6 DE 7</div>
+          <h3 class="quiz-step-title">Por quantas semanas pretende manter a rotina?</h3>
+
+          <div class="quiz-multi-select-grid">
+            <button class="quiz-option-button" onclick="selectQuizOption(6, 0, 0)">2 semanas</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(6, 1, 1)">4 semanas</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(6, 2, 2)">8 semanas</button>
+            <button class="quiz-option-button" onclick="selectQuizOption(6, 3, 3)">12+ semanas</button>
+          </div>
+
+          <div class="quiz-nav-buttons">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQuizStep()">← Voltar</button>
+          </div>
+        </div>
+
+        <div class="quiz-step" data-step="7">
+          <div class="quiz-step-badge">PASSO 7 DE 7</div>
+          <h3 class="quiz-step-title">Confirmação</h3>
+
+          <div class="quiz-consent-box" style="background: rgba(255, 255, 255, 0.05); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+            <label style="display: flex; align-items: start; gap: 15px; cursor: pointer;">
+              <input type="checkbox" id="quiz-consent-checkbox" onchange="toggleQuizConsent()" style="margin-top: 4px; width: 20px; height: 20px; cursor: pointer; flex-shrink: 0;">
+              <span style="font-size: 14px; line-height: 1.6;">
+                Li e compreendo que ELEFANTOL é um <strong>suplemento alimentar</strong>, não é medicamento e não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença. Os resultados podem variar de pessoa para pessoa.
+              </span>
+            </label>
+          </div>
+
+          <div class="quiz-nav-buttons">
+            <button class="quiz-btn quiz-btn-back" onclick="prevQuizStep()">← Voltar</button>
+            <button class="quiz-btn quiz-btn-next" onclick="submitMainQuiz()" id="quiz-submit-quiz" disabled>VER MINHA RECOMENDAÇÃO 🎯</button>
+          </div>
+        </div>
+
+        <div class="quiz-result-container" id="quiz-result-container">
+          <div class="quiz-result-badge">✓ ANÁLISE COMPLETA</div>
+          <h2 class="quiz-result-title" id="quiz-result-title"></h2>
+
+          <div class="quiz-power-meter-container">
+            <div class="quiz-power-meter-header">
+              <span class="quiz-power-meter-label">Poder Desbloqueado</span>
+              <span class="quiz-power-meter-value" id="quiz-power-percentage">0%</span>
+            </div>
+            <div class="quiz-power-meter-bar">
+              <div class="quiz-power-meter-fill" id="quiz-power-meter"></div>
+            </div>
+          </div>
+
+          <p class="quiz-result-description">
+            Baseado no seu perfil, identificamos o plano perfeito para você alcançar seus objetivos
+          </p>
+
+          <button class="quiz-btn-cta" onclick="closeQuizOverlay()">
+            VER MEUS PLANOS RECOMENDADOS
+            <span>→</span>
+          </button>
+
+          <p class="quiz-disclaimer">
+            Suplemento alimentar. Não é medicamento. Resultados variam. Consulte um profissional de saúde.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-animated"></div>
+
+  <div id="quiz-banner" style="display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: linear-gradient(135deg, #D72638, #FF6A00); padding: 15px 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+    <div style="max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <span style="font-size: 24px;">🎯</span>
+      <div>
+        <span style="font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">SEU PERFIL:</span>
+        <span id="quiz-banner-segment" style="font-weight: 900; font-size: 16px; margin-left: 8px;"></span>
+      </div>
+      <span style="font-size: 14px; opacity: 0.9;">→ Veja sua recomendação abaixo</span>
+      <button onclick="closeBanner()" style="background: rgba(255,255,255,0.2); border: none; color: white; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; margin-left: auto;">×</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>ELEFANTOL<br>POTÊNCIA MÁXIMA</h1>
+          <p>O suplemento natural que libera o poder do elefante em você. Mais energia, disposição e confiança.</p>
+          <button class="cta-button">Quero Liberar Meu Poder</button>
+        </div>
+        <div class="hero-image">
+          <img src="/frasco elefantol origi.png" alt="Elefantol">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <div class="container">
+      <h2 class="section-title">Por Que Escolher ELEFANTOL?</h2>
+      <p class="section-subtitle">Benefícios comprovados por milhares de homens</p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">⚡</span>
+          <h3>Energia Explosiva</h3>
+          <p>Aumente sua disposição e vitalidade no dia a dia com ingredientes naturais potentes</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">💪</span>
+          <h3>Performance Elevada</h3>
+          <p>Melhore sua confiança e desempenho nos momentos mais importantes</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🌿</span>
+          <h3>100% Natural</h3>
+          <p>Fórmula exclusiva com extratos naturais, sem químicos agressivos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-disclaimer">
+        <p><strong>⚠️ AVISO IMPORTANTE:</strong> ELEFANTOL é um suplemento alimentar natural. Este produto não é medicamento e não deve substituir orientação médica ou nutricional. Não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença. Os resultados podem variar de pessoa para pessoa conforme características individuais, metabolismo, idade e estilo de vida. Consulte um profissional de saúde antes de iniciar o uso, especialmente se você possui condições de saúde pré-existentes ou faz uso de medicamentos contínuos. Mantenha fora do alcance de crianças. Não recomendado para menores de 18 anos, gestantes ou lactantes.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 ELEFANTOL. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function loadQuizData() {
+      const quizData = localStorage.getItem('elefantol_quiz');
+      if (quizData) {
+        try {
+          const data = JSON.parse(quizData);
+          if (data.segment) {
+            personalizePageWithQuizData(data);
+          }
+        } catch (e) {
+          console.log('Erro ao carregar dados do quiz:', e);
+        }
+      }
+    }
+
+    function personalizePageWithQuizData(data) {
+      const segment = data.segment;
+
+      const banner = document.getElementById('quiz-banner');
+      const bannerSegment = document.getElementById('quiz-banner-segment');
+      if (banner && bannerSegment) {
+        bannerSegment.textContent = segment.title;
+        banner.style.display = 'block';
+
+        document.body.style.paddingTop = '70px';
+      }
+
+      const recommendedKit = document.getElementById('kit-' + segment.id);
+      if (recommendedKit) {
+        recommendedKit.classList.add('recommended');
+
+        const badge = document.createElement('div');
+        badge.className = 'recommended-badge';
+        badge.textContent = '🎯 RECOMENDADO PARA VOCÊ';
+        recommendedKit.style.position = 'relative';
+        recommendedKit.insertBefore(badge, recommendedKit.firstChild);
+
+        setTimeout(() => {
+          const pricingSection = document.querySelector('.pricing-section');
+          if (pricingSection) {
+            pricingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 1000);
+      }
+
+      window.dataLayer.push({
+        'event': 'quiz_completed',
+        'segment': segment.id,
+        'score': data.score
+      });
+    }
+
+    function closeBanner() {
+      const banner = document.getElementById('quiz-banner');
+      if (banner) {
+        banner.style.display = 'none';
+        document.body.style.paddingTop = '0';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadQuizData);
+
+    const mainQuizState = {
+      currentStep: 0,
+      totalSteps: 8,
+      score: 0,
+      selections: {},
+      multiSelections: {},
+      ageVerified: false,
+      segment: null
+    };
+
+    function handleQuizAgeGate(isOver18) {
+      if (isOver18) {
+        mainQuizState.ageVerified = true;
+        document.getElementById('quiz-progress-container').style.display = 'block';
+        nextQuizStep();
+      } else {
+        document.getElementById('quiz-age-gate-message').style.display = 'block';
+        document.querySelectorAll('[data-step="0"] .quiz-option-button').forEach(btn => btn.disabled = true);
+      }
+    }
+
+    function selectQuizOption(step, idx, points) {
+      mainQuizState.score += points;
+      mainQuizState.selections[step] = { idx, points };
+
+      const buttons = document.querySelectorAll(`[data-step="${step}"] .quiz-option-button`);
+      buttons.forEach(btn => btn.classList.remove('selected'));
+      buttons[idx].classList.add('selected');
+
+      setTimeout(() => nextQuizStep(), 500);
+    }
+
+    function selectQuizMultiOption(step, group, idx, points) {
+      if (!mainQuizState.multiSelections[step]) mainQuizState.multiSelections[step] = {};
+
+      const prevSelection = mainQuizState.multiSelections[step][group];
+      if (prevSelection !== undefined) {
+        mainQuizState.score -= prevSelection.points;
+      }
+
+      mainQuizState.multiSelections[step][group] = { idx, points };
+      mainQuizState.score += points;
+
+      const buttons = document.querySelectorAll(`[data-step="${step}"] [data-group="${group}"]`);
+      buttons.forEach(btn => btn.classList.remove('selected'));
+      buttons[idx].classList.add('selected');
+
+      checkQuizStepComplete(step);
+    }
+
+    function checkQuizStepComplete(step) {
+      const selections = mainQuizState.multiSelections[step];
+      const nextBtn = document.getElementById(`quiz-step${step}-next`);
+
+      if (step === 2 && selections && selections['age']) {
+        nextBtn.disabled = false;
+      }
+    }
+
+    function nextQuizStep() {
+      const currentStepEl = document.querySelector('.quiz-step.active');
+      currentStepEl.classList.remove('active');
+
+      mainQuizState.currentStep++;
+
+      if (mainQuizState.currentStep >= mainQuizState.totalSteps) {
+        return;
+      }
+
+      const nextStepEl = document.querySelector(`[data-step="${mainQuizState.currentStep}"]`);
+      nextStepEl.classList.add('active');
+
+      updateQuizProgress();
+    }
+
+    function prevQuizStep() {
+      const currentStepEl = document.querySelector('.quiz-step.active');
+      currentStepEl.classList.remove('active');
+
+      mainQuizState.currentStep--;
+
+      const prevStepEl = document.querySelector(`[data-step="${mainQuizState.currentStep}"]`);
+      prevStepEl.classList.add('active');
+
+      updateQuizProgress();
+    }
+
+    function updateQuizProgress() {
+      if (mainQuizState.currentStep === 0) {
+        document.getElementById('quiz-progress-container').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('quiz-progress-container').style.display = 'block';
+      const progress = ((mainQuizState.currentStep - 1) / 7) * 100;
+      document.getElementById('quiz-progress-fill').style.width = progress + '%';
+      document.getElementById('quiz-progress-value').textContent = Math.round(progress) + '%';
+    }
+
+    function toggleQuizConsent() {
+      const checkbox = document.getElementById('quiz-consent-checkbox');
+      const submitBtn = document.getElementById('quiz-submit-quiz');
+      submitBtn.disabled = !checkbox.checked;
+    }
+
+    function submitMainQuiz() {
+      calculateQuizResult();
+
+      document.querySelector('.quiz-step.active').classList.remove('active');
+      const resultContainer = document.getElementById('quiz-result-container');
+      resultContainer.style.display = 'block';
+
+      setTimeout(() => {
+        const meter = document.getElementById('quiz-power-meter');
+        const percentage = document.getElementById('quiz-power-percentage');
+        const power = mainQuizState.segment.power;
+        meter.style.width = power + '%';
+        percentage.textContent = power + '%';
+      }, 300);
+    }
+
+    function calculateQuizResult() {
+      const score = mainQuizState.score;
+
+      let segment;
+      if (score <= 6) {
+        segment = {
+          id: 'explorador',
+          title: 'EXPLORADOR DO PODER',
+          power: 40,
+          description: 'Você está começando sua jornada de transformação'
+        };
+      } else if (score <= 12) {
+        segment = {
+          id: 'guardiao',
+          title: 'GUARDIÃO DA FORÇA',
+          power: 70,
+          description: 'Você busca equilíbrio e resultados consistentes'
+        };
+      } else {
+        segment = {
+          id: 'tita',
+          title: 'TITÃ IMPLACÁVEL',
+          power: 100,
+          description: 'Você está pronto para o máximo desempenho'
+        };
+      }
+
+      mainQuizState.segment = segment;
+      document.getElementById('quiz-result-title').textContent = segment.title;
+
+      localStorage.setItem('elefantol_quiz', JSON.stringify({
+        score: score,
+        segment: segment,
+        timestamp: new Date().toISOString()
+      }));
+    }
+
+    function closeQuizOverlay() {
+      if (mainQuizState.segment) {
+        let offer = 'ELEF-3';
+        if (mainQuizState.segment.id === 'explorador') offer = 'ELEF-1';
+        if (mainQuizState.segment.id === 'guardiao') offer = 'ELEF-3';
+        if (mainQuizState.segment.id === 'tita') offer = 'ELEF-5';
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          'event': 'quiz_redirect_checkout',
+          'segment': mainQuizState.segment.id,
+          'offer': offer
+        });
+
+        window.location.href = `/checkout.html?offer=${offer}&segment=${mainQuizState.segment.id}&score=${mainQuizState.score}`;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      localStorage.removeItem('elefantol_quiz');
+      document.body.style.overflow = 'hidden';
+    });
+  </script>
+
+</body>
+</html>
